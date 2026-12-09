@@ -4,12 +4,13 @@ import styled from "@emotion/styled";
 import { media } from "@/styles/breakpoints";
 
 const projectOrder = [
+	{ href: "/creative-work/time", name: "TIME Magazine" },
 	{ href: "/creative-work/harley-davidson", name: "Harley-Davidson" },
 	{ href: "/creative-work/city-of-chicago", name: "City of Chicago" },
-	{ href: "/creative-work/cox-communications", name: "Cox Communications" },
+	{ href: "/creative-work/cox-communications", name: "Cox Internet & Mobile" },
 	{ href: "/creative-work/converse", name: "Converse" },
-	{ href: "/creative-work/thunder-valley", name: "Thunder Valley" },
-	{ href: "/creative-work/recent-web-projects", name: "Recent Web Projects" }
+	{ href: "/creative-work/thunder-valley", name: "Thunder Valley Casino Resort" },
+	{ href: "/creative-work/recent-web-projects", name: "Web Projects" }
 ];
 
 const Footer = styled.nav`
@@ -69,7 +70,7 @@ export default function ProjectFooter() {
 		<Footer aria-label="Project navigation">
 			<NextLink href="/creative-work">
 				<span aria-hidden="true">←</span>
-				Back to all projects
+				View portfolio
 			</NextLink>
 			<NextLink href={nextProject.href} aria-label={`Next project: ${nextProject.name}`}>
 				{nextProject.name}

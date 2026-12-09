@@ -85,9 +85,9 @@ const media: {
 const HarleyDavidson: React.FC = () => {
 	return (
 		<ProjectPage>
-			<PageTitle title="Harley Davidson" />
+			<PageTitle title="Harley-Davidson Motorcycles" />
 			<NumberedContentSection
-				title="Model Year 2024 Launch: Ride Into a New Era"
+				title={'Model Year 2024 Launch: "Ride Into a New Era"'}
 				content={sectionContent}
 				images={[
 					{

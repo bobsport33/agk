@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+
 import styled from "@emotion/styled";
 import Image from "next/image";
 import Link from "next/link";
@@ -93,42 +93,7 @@ const Hero = styled.section`
   }
 `;
 
-const previews = {
-  original: { src: "/assets/playbook/logo.png", alt: "AGK – Anastasia Guletsky Kelly logo" },
-  portfolio: { src: "/assets/playbook/harley-1.webp", alt: "Harley-Davidson campaign preview" },
-  books: { src: "/assets/playbook/ferris.jpg", alt: "Archival Ferris wheel photograph for Bertha & the Very First Brownie" },
-};
-type PreviewKey = keyof typeof previews;
-type DestinationKey = Exclude<PreviewKey, "original">;
-
 export function HomeHero() {
-  const hovered = useRef<DestinationKey | null>(null);
-  const focused = useRef<DestinationKey | null>(null);
-  const [preview, setPreview] = useState<PreviewKey>("original");
-  const [isSwapping, setIsSwapping] = useState(false);
-  const currentPreview = useRef<PreviewKey>("original");
-  const previewTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(() => () => {
-    if (previewTimer.current !== null) clearTimeout(previewTimer.current);
-  }, []);
-
-  const updatePreview = () => {
-    const destination = focused.current ?? hovered.current ?? "original";
-    if (previewTimer.current !== null) clearTimeout(previewTimer.current);
-    if (destination === currentPreview.current) {
-      setIsSwapping(false);
-      return;
-    }
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setIsSwapping(!reducedMotion);
-    previewTimer.current = setTimeout(() => {
-      currentPreview.current = destination;
-      setPreview(destination);
-      if (reducedMotion) setIsSwapping(false);
-    }, reducedMotion ? 0 : 140);
-  };
-
   return (
     <Hero className="hero" aria-labelledby="hero-title">
       <HomeContainer className="hero-grid">
@@ -146,13 +111,8 @@ export function HomeHero() {
             {homeCopy.hero.paths.map((path) => (
               <Link
                 className="path"
-                data-preview={path.key}
                 href={path.href}
                 key={path.key}
-                onPointerEnter={(event) => { if (event.pointerType !== "touch") { hovered.current = path.key; updatePreview(); } }}
-                onPointerLeave={() => { hovered.current = null; updatePreview(); }}
-                onFocus={() => { focused.current = path.key; updatePreview(); }}
-                onBlur={() => { focused.current = null; updatePreview(); }}
               >
                 <p>{path.description}</p>
                 <strong>{path.label}</strong>
@@ -165,16 +125,13 @@ export function HomeHero() {
           <div className="plate" aria-hidden="true" />
           <Image className="portrait" src="/assets/playbook/portrait.png" alt="Anastasia Guletsky Kelly" width={718} height={983} sizes="(max-width: 600px) 58vw, (max-width: 900px) 333px, 35vw" priority />
           <Image
-            key={preview}
-            className={`city${preview === "original" ? " is-logo" : ""}${isSwapping ? " is-swapping" : ""}`}
-            src={previews[preview].src}
-            alt={previews[preview].alt}
+            className="city is-logo"
+            src="/assets/playbook/logo.png"
+            alt="AGK logo"
             width={1000}
             height={1000}
             sizes="(max-width: 600px) 54vw, (max-width: 900px) 302px, 26vw"
             priority
-            onLoad={() => { if (currentPreview.current === preview) setIsSwapping(false); }}
-            onError={() => setIsSwapping(false)}
           />
           <svg className="asterisk" viewBox="0 0 100 100" aria-hidden="true"><path d="M42 0h16v31L80 9l11 11-22 22h31v16H69l22 22-11 11-22-22v31H42V69L20 91 9 80l22-22H0V42h31L9 20 20 9l22 22Z" /></svg>
         </div>

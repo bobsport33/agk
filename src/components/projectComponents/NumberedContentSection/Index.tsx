@@ -260,7 +260,7 @@ export default function NumberedContent({
 
 							<div className="numbered-content__content">
 								<div className="numbered-content__label">
-									{item.label}
+									the {item.label}.
 								</div>
 
 								<p className="numbered-content__body">

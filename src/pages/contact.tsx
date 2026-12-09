@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
 import styled from "@emotion/styled";
-import Image from "next/image";
 import { Button } from "@/components/Button/Index";
 import { useRouter } from "next/router";
 import { useForm, useWatch } from "react-hook-form";
@@ -26,7 +25,6 @@ const Page = styled.section`
   .contact__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--layout-gap); align-items: start; }
   .contact__intro { max-width: 40ch; font-size: var(--font-size-lead); }
   .contact__copy p + p { margin-top: var(--paragraph-gap); }
-  .contact__portrait { width: 200px; height: 240px; object-fit: cover; margin-top: var(--space-6); }
   form { min-width: 0; }
   .contact__topics { display: flex; gap: var(--space-3); margin: 0 0 var(--space-5); padding: 0; border: 0; }
   .contact__topics legend { font-weight: var(--weight-medium); margin-bottom: var(--space-3); font-size: var(--font-size-small); }
@@ -48,7 +46,7 @@ const Page = styled.section`
   .contact__submit { display: flex; justify-content: flex-end; margin-top: var(--space-5); }
   .contact__success { border-top: 1px solid currentColor; padding-top: var(--space-5); display: grid; gap: var(--space-5); }
   @media (max-width: 1024px) { .contact__grid { grid-template-columns: 1fr; } .contact__copy { max-width: 65ch; } }
-  @media (max-width: 640px) { .contact__portrait { width: 150px; height: 180px; } .contact__topics { flex-direction: column; } }
+  @media (max-width: 640px) { .contact__topics { flex-direction: column; } }
 `;
 const Contact = () => {
   const router = useRouter();
@@ -89,17 +87,14 @@ const Contact = () => {
   };
 
   return <Page className="contact-screen" id="contact"><div className="contact__content">
-    <h1 className="type-contact-hero">Let&apos;s talk.</h1>
+    <h1 className="type-contact-hero">get in touch</h1>
     <div className="contact__grid">
       <div className="contact__copy">
-        <p className="contact__intro">Building something great is always more fun with the right person (slash creative director slash hype squad slash karaoke partner) in your corner.</p>
-        <p>Got a brand that needs a voice? Building one from scratch? We can start with a creative consult, make a plan, then get to work.</p>
-        <p>Just looking to add a creative lead to your team? Send me a few details and I&apos;ll be in touch.</p>
-        <Image className="contact__portrait" src="/assets/playbook/portrait.png" alt="Anastasia Guletsky" width={190} height={230} />
+        <p className="contact__intro">Looking for a creative lead, copy freelancer, author chat or a new friend who isn&apos;t afraid of karaoke duets? Then let&apos;s talk business and song lists.</p>
       </div>
       <div>
         {submitted ? <div className="contact__success" ref={successRef} tabIndex={-1} role="status" aria-live="polite">
-          <h2>Message sent!</h2><p>Thanks for reaching out! I&apos;ll be in touch soon to start building something great together.</p>
+          <h2>Message sent!</h2>
           <Button type="button" onClick={() => { setSubmitted(false); setRequestError(""); }}>Send another message</Button>
         </div> : <form onSubmit={(event) => void handleSubmit(onSubmit)(event)} noValidate>
           <fieldset className="contact__topics"><legend>What are you reaching out about? <span className="contact__required">*</span></legend>

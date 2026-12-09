@@ -20,7 +20,7 @@ export const BooksSurface = styled.div`
 .hero-copy{min-width:0}
 .books-hero h1{font-size:clamp(48px,4.7vw,68px);font-weight:800;line-height:1.01}
 .books-hero h1 span{display:block}
-.hero-copy p{max-width:60ch;margin-top:24px;font-size:18px;line-height:1.6}
+.hero-copy .eyebrow{font-size:14px;font-weight:500;letter-spacing:.08em;margin:0 0 24px}.hero-copy p:not(.eyebrow){max-width:60ch;margin-top:24px;font-size:18px;line-height:1.6}
 .hero-collage{position:relative;isolation:isolate;width:min(100%,440px);height:310px;justify-self:end}
 .hero-collage .plate{position:absolute;inset:12px 20px 20px 30%;background:var(--teal);transform:rotate(-7deg)}
 .hero-portrait{position:absolute;top:16px;right:8%;width:56%;height:84%;object-fit:cover;object-position:32% 50%;border:9px solid var(--paper);transform:rotate(6deg);box-shadow:0 12px 24px #1a1a1a24}
@@ -62,7 +62,7 @@ export const BooksSurface = styled.div`
 .more-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--split-gap);align-items:start}
 .more-heading h2{font-size:clamp(44px,4.7vw,68px);font-weight:800;line-height:1.03;max-width:14ch}
 .more-heading h2 span{display:block}
-.more-heading p{margin-top:24px;font-size:24px;font-weight:500}
+.stay-tuned{margin-top:24px;font-size:24px;font-weight:500}
 .future-stories{list-style:none;margin:0;padding:0;display:grid;gap:24px}
 .future-stories li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:20px;align-items:start;max-width:47ch;font-size:20px;line-height:1.5}
 .future-stories svg{width:14px;height:14px;fill:var(--coral);margin-top:8px}
@@ -71,7 +71,7 @@ export const BooksSurface = styled.div`
 @media(max-width:1100px){
  .hero-layout{grid-template-columns:1.15fr .85fr;gap:40px;padding-block:40px}
  .books-hero h1{font-size:50px}
- .hero-copy p{font-size:17px}
+ .hero-copy .eyebrow{font-size:14px;font-weight:500;letter-spacing:.08em;margin:0 0 24px}.hero-copy p:not(.eyebrow){font-size:17px}
  .hero-collage{height:270px}
  .hero-portrait,.hero-city{border-width:8px}
  .book-launch{padding-block:64px}
@@ -107,13 +107,13 @@ export const BooksSurface = styled.div`
  .more-heading h2{max-width:16ch;font-size:56px}
  .more-heading h2 span{display:inline}
  .more-heading h2 span+span::before{content:' '}
- .more-heading p{font-size:22px;margin-top:20px}
+ .stay-tuned{font-size:22px;margin-top:20px}
  .future-stories li{max-width:60ch;font-size:20px}
 }
 @media(max-width:600px){
  .hero-layout{grid-template-columns:1fr;padding-block:32px;gap:24px}
  .books-hero h1{font-size:clamp(31px,8.5vw,44px);line-height:1.04}
- .hero-copy p{font-size:16px;margin-top:20px}
+ .hero-copy .eyebrow{font-size:14px;font-weight:500;letter-spacing:.08em;margin:0 0 24px}.hero-copy p:not(.eyebrow){font-size:16px;margin-top:20px}
  .hero-collage{width:min(100%,320px);height:220px;justify-self:center}
  .hero-portrait{width:52%;right:10%;border-width:7px}
  .hero-city{width:49%;left:3%;height:49%;border-width:7px}
@@ -139,7 +139,7 @@ export const BooksSurface = styled.div`
  .writing h2{font-size:32px}.writing p{font-size:17px;line-height:1.6}
  .more-books{padding-block:48px}.more-layout{gap:32px}
  .more-heading h2{font-size:clamp(36px,10.5vw,46px);max-width:14ch}
- .more-heading p{font-size:21px;margin-top:20px}
+ .stay-tuned{font-size:21px;margin-top:20px}
  .future-stories{gap:24px}.future-stories li{font-size:18px;gap:16px;grid-template-columns:14px minmax(0,1fr)}
  .future-stories svg{width:12px;height:12px;margin-top:7px}
  .more-books .inquiry-link{margin-left:30px}

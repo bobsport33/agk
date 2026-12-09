@@ -78,9 +78,9 @@ const media: {
 const CityOfChicago = () => {
 	return (
 		<ProjectPage>
-			<PageTitle title="City of Chicago" />
+			<PageTitle title="City of Chicago Department of Public Health" />
 			<NumberedContentSection
-				title="One Home Team"
+				title={'City of Chicago: "One Home Team" Against COVID-19'}
 				content={sectionContent}
 			/>
 			<MediaGrid media={media} />

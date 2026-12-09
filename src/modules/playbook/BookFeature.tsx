@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { bookContent } from "@/content/books";
-import { BooksContainer, BookInquiryLink } from "@/modules/books/shared";
+import { BooksContainer } from "@/modules/books/shared";
 
 export function BookFeature() {
   return (
@@ -22,7 +22,8 @@ export function BookFeature() {
               />
             </div>
             <span className="book-date" aria-label={bookContent.publicationDate}>
-              <span>{bookContent.dateBadge[0]}</span>
+              <span>COMING</span>
+              <span>{bookContent.dateBadge[0].replace("COMING ", "")}</span>
               <strong>{bookContent.dateBadge[1]}</strong>
             </span>
           </figure>
@@ -50,19 +51,10 @@ export function BookFeature() {
           </figure>
         </div>
         <div className="launch-copy">
-          <h2 id="book-title">
-            <span>BERTHA &amp;</span>{" "}
-            <span>THE VERY FIRST</span>{" "}
-            <span>BROWNIE</span>
-          </h2>
+          <h2 id="book-title">{bookContent.title}</h2>
           <p className="book-summary">{bookContent.summary}</p>
-          <p className="publisher">
-            Published by{" "}
-            <a href={bookContent.publisherUrl} target="_blank" rel="noopener noreferrer">
-              {bookContent.publisher}
-            </a>
-          </p>
-          <BookInquiryLink />
+          <p className="publisher">Published by {bookContent.publisher}</p>
+
         </div>
       </BooksContainer>
     </section>

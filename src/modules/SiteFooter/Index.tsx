@@ -40,7 +40,7 @@ export default function SiteFooter({ editorial = false, children }: { editorial?
     <div className="footer-top">
       <NextLink className="footer-brand" href="/" aria-label="AGK home"><Image src="/assets/playbook/logo.png" alt="AGK" width={136} height={64} /></NextLink>
       <nav className="footer-nav" aria-label="Footer navigation">
-        <NextLink href="/contact">Contact</NextLink><NextLink href="/creative-work">Creative portfolio</NextLink><NextLink href="/books">Books</NextLink><NextLink href="/resume">Resume</NextLink>
+        <NextLink href="/contact">Contact</NextLink><NextLink href="/creative-work">Creative portfolio</NextLink><NextLink href="/books">Books</NextLink>
         <a href="https://foundfablecreative.com/" target="_blank" rel="noopener noreferrer">Found Fable</a>
       </nav>
     </div>
@@ -52,7 +52,7 @@ export default function SiteFooter({ editorial = false, children }: { editorial?
   </div></FooterFrame>;
   return <FooterFrame><div className="container footer-inner">
     <span className="identity">Anastasia Guletsky Kelly</span>
-    <NextLink href="/contact">Contact</NextLink><NextLink href="/creative-work">Creative portfolio</NextLink><NextLink href="/books">Books</NextLink><NextLink href="/resume">Resume</NextLink>
+    <NextLink href="/contact">Contact</NextLink><NextLink href="/creative-work">Creative portfolio</NextLink><NextLink href="/books">Books</NextLink>
     <a href="https://foundfablecreative.com/" target="_blank" rel="noopener noreferrer">Found Fable</a>
     <a href="https://www.linkedin.com/in/anastasiaguletsky" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     <a href="https://www.facebook.com/stasiamarie" target="_blank" rel="noopener noreferrer">Facebook</a>

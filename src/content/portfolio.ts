@@ -1,4 +1,4 @@
-export const portfolioIntro = "👋 I'm Anastasia, an award-winning creative and copy leader with 14 years of experience shaping brand voice, leading multi-channel campaigns, building digital content strategies and growing teams who don't get the Sunday Scaries.";
+export const portfolioIntro = "I’m an award-winning creative and copy leader with 15 years of experience shaping brand voice, creating major ad campaigns, and leading teams who don’t get the Sunday Scaries.";
 
 /** Existing client-logo assets approved for the Creative Portfolio page. */
 export const clientLogos = [
@@ -25,3 +25,42 @@ export const clientLogos = [
   { file: 4, name: "Silpada", width: 170, height: 80 },
   { file: 7, name: "ChiCitySports", width: 124, height: 100 }
 ] as const;
+
+/** Complete approved client roster; existing logo assets are used where available. */
+export const clientNames: readonly { name: string; file?: number }[] = [
+	{ name: "WHIRLPOOL" },
+	{ name: "KITCHENAID" },
+	{ name: "TIME100" },
+	{ name: "HARLEY-DAVIDSON", file: 24 },
+	{ name: "CITY OF CHICAGO", file: 22 },
+	{ name: "NICKLAUS CHILDREN’S HOSPITAL", file: 21 },
+	{ name: "NORDSTROM" },
+	{ name: "CONVERSE" },
+	{ name: "MICHAELS", file: 18 },
+	{ name: "COX MOBILE", file: 9 },
+	{ name: "VOLKSWAGEN" },
+	{ name: "GO RVING" },
+	{ name: "TERMINIX" },
+	{ name: "MGV LAW FIRM" },
+	{ name: "SKIL POWER TOOLS", file: 13 },
+	{ name: "TEMPUR-SEALY", file: 19 },
+	{ name: "BRIGHTSTAR CARE" },
+	{ name: "FLAGSTAR BANK" },
+	{ name: "TRANSUNION", file: 8 },
+	{ name: "US FOODS", file: 5 },
+	{ name: "MCDONALDS", file: 15 },
+	{ name: "NATIONAL DAIRY COUNCIL", file: 6 },
+	{ name: "ATKINS", file: 14 },
+	{ name: "TERLATO WINES" },
+	{ name: "RIONDO PROSECCO", file: 16 },
+	{ name: "THUNDER VALLEY CASINO RESORT", file: 10 },
+	{ name: "PENN NATIONAL GAMING", file: 11 },
+	{ name: "HOLLYWOOD CASINOS" },
+	{ name: "GILA RIVER CASINOS" },
+	{ name: "WALGREENS", file: 23 },
+	{ name: "WELL BEGINNINGS" },
+	{ name: "PETSHOPPE" },
+	{ name: "WRANGLER", file: 2 },
+	{ name: "CHICAGO BEARS", file: 3 },
+	{ name: "CHICITY SPORTS", file: 7 }
+];

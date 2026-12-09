@@ -2,7 +2,7 @@ import Head from "next/head";
 import Image from "next/image";
 import { BookFeature } from "@/modules/playbook/BookFeature";
 import { BooksSurface } from "@/modules/books/BooksSurface";
-import { BookInquiryLink, BooksContainer, BooksSpark } from "@/modules/books/shared";
+import { BooksContainer, BooksSpark } from "@/modules/books/shared";
 import { booksPageCopy } from "@/content/books";
 
 export default function Books() {
@@ -11,7 +11,7 @@ export default function Books() {
     <section className="books-hero" aria-labelledby="books-title">
       <BooksContainer className="hero-layout">
         <div className="hero-copy">
-          <h1 id="books-title"><span>{booksPageCopy.headline[0]}</span>{" "}<span>{booksPageCopy.headline[1]}</span></h1>
+          <p className="eyebrow">{booksPageCopy.eyebrow}</p><h1 id="books-title">{booksPageCopy.headline}</h1>
           <p>{booksPageCopy.intro}</p>
         </div>
         <div className="hero-collage" role="group" aria-label="Book and Chicago photographs">
@@ -23,20 +23,16 @@ export default function Books() {
       </BooksContainer>
     </section>
     <BookFeature />
-    <section className="writing" aria-labelledby="writing-title">
-      <BooksContainer className="writing-layout">
-        <h2 id="writing-title">{booksPageCopy.writingTitle}</h2><p>{booksPageCopy.writing}</p>
-      </BooksContainer>
-    </section>
     <section className="more-books" aria-labelledby="more-title">
       <BooksContainer className="more-layout">
         <div className="more-heading">
-          <h2 id="more-title"><span>{booksPageCopy.moreTitle[0]}</span>{" "}<span>{booksPageCopy.moreTitle[1]}</span></h2>
-          <p>{booksPageCopy.moreIntro}</p>
+          <h2 id="more-title">{booksPageCopy.moreTitle}</h2>
+
         </div>
         <div>
           <ul className="future-stories">{booksPageCopy.futureStories.map(story => <li key={story}><BooksSpark /><span>{story}</span></li>)}</ul>
-          <BookInquiryLink />
+          <p className="stay-tuned">{booksPageCopy.moreIntro}</p>
+
         </div>
       </BooksContainer>
     </section>

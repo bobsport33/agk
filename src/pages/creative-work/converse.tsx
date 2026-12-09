@@ -18,21 +18,6 @@ const sectionContent = [
 		body: `Consistent brand voice across social content for three distinct product lines—without losing what makes each one resonate with its own crowd.`
 	}
 ];
-const sectionContent2 = [
-	{
-		label: "brief",
-		body: `In 2021, Cox Communications entered the mobile market from scratch. No product awareness, no category presence. Just a brief and a deadline.`
-	},
-	{
-		label: "approach",
-		body: `We built the launch from the ground up, from TV and digital to a Super Bowl LVII launch. I was there from the start helping guide the brand, but my main focus was .COM: translating a new brand voice into a site that could do real work: explain a new product, earn trust and convert a skeptical audience who already had a carrier.`
-	},
-	{
-		label: "wins",
-		body: `Cox Mobile launched with a fully realized brand presence and a web presence that made the case clearly enough to move people. A new product in a crowded category--introduced like they'd always been there.`
-	}
-];
-
 const media: {
 	type: "image" | "video";
 	src: string;
@@ -101,7 +86,7 @@ const Converse = () => {
 		<ProjectPage>
 			<PageTitle title="Converse" />
 			<NumberedContentSection
-				title={"'A Step Ahead' Brand Evolution"}
+				title="Social Copy & Tone Guidelines"
 				content={sectionContent}
 			/>
 			<MediaGrid media={media} />

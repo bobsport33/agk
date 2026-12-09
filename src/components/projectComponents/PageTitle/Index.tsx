@@ -96,6 +96,7 @@ export default function PageTitle({
 }: PageTitleProps) {
 	return (
 		<PageTitleStyled>
+			<p className="page-title__eyebrow">AGK PORTFOLIO</p>
 			{children && <div className="page-title__slot">{children}</div>}
 
 			<h1 className="page-title__title">{title}</h1>

@@ -7,7 +7,7 @@ import PageTitle from "@/components/projectComponents/PageTitle/Index";
 const sectionContent = [
 	{
 		label: "brief",
-		body: `Cox needed more than a campaign. They needed a brand: new tagline, new voice and a new face to put it all together.`
+		body: `Cox needed more than a campaign. They needed a new brand: new tagline, new voice and a new face to put it all together.`
 	},
 	{
 		label: "approach",
@@ -83,9 +83,9 @@ const media2: {
 const CoxCommunications = () => {
 	return (
 		<ProjectPage>
-			<PageTitle title="Cox Communications" />
+			<PageTitle title="Cox Internet & Cox Mobile" />
 			<NumberedContentSection
-				title={"'A Step Ahead' Brand Evolution"}
+				title={'Cox Internet: "A Step Ahead" Brand Evolution'}
 				content={sectionContent}
 				images={[
 					{
@@ -99,7 +99,7 @@ const CoxCommunications = () => {
 			/>
 			<MediaGrid media={media} />
 			<NumberedContentSection
-				title="Cox Mobile: Brand Launch"
+				title="Cox Mobile: Product & Brand Launch"
 				content={sectionContent2}
 			/>
 			<MediaGrid media={media2} columns={3} />

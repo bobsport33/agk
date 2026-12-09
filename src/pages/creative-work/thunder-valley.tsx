@@ -145,16 +145,15 @@ const CampaignGallery = styled.section`
 const ThunderValley = () => {
 	return (
 		<ProjectPage>
-			<PageTitle title="Thunder Valley" />
+			<PageTitle title="Thunder Valley Casino Resort" />
 			<NumberedContentSection
-				title={'Thunder Valley Casino Resort: "Live Out Loud"'}
+				title={'Brand Campaign & Creative: "Live Out Loud"'}
 				content={sectionContent}
 			/>
 			<Radio>
-				<h2>&quot;Live Out Loud&quot; TVCR Brand Radio - RPM Advertising</h2>
 				<audio controls preload="metadata" src="/assets/thunder-valley/live-out-loud-radio.mp3" />
 			</Radio>
-			<MediaGrid title="Thunder Valley Casino Resort - TV" media={films} columns={2} />
+			<MediaGrid media={films} columns={2} />
 			<CampaignGallery>
 				<div className="campaign-gallery__row campaign-gallery__row--lead">
 					{campaign.slice(0, 2).map((image) => (

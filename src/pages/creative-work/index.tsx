@@ -1,10 +1,10 @@
 import Head from "next/head";
-import Link from "next/link";
+
 import styled from "@emotion/styled";
 import PortfolioMosaic from "@/modules/PortfolioMosaic";
-import { FoundFablePanel } from "@/modules/playbook/FoundFablePanel";
-import { ClientSheets } from "@/modules/portfolio/ClientSheets";
-import { PortfolioArrow, PortfolioContainer, PortfolioSurface } from "@/modules/portfolio/shared";
+import { PortfolioNextSteps } from "@/modules/portfolio/PortfolioNextSteps";
+import { ClientWall } from "@/modules/portfolio/ClientWall";
+import { PortfolioContainer, PortfolioSurface } from "@/modules/portfolio/shared";
 import { portfolioIntro } from "@/content/portfolio";
 
 const Intro = styled.section`
@@ -13,6 +13,7 @@ const Intro = styled.section`
   > div { display: grid; grid-template-columns: .9fr 1.1fr; gap: var(--portfolio-split-gap); align-items: center; }
   h1 { font-size: clamp(58px, 5.3vw, 80px); font-weight: 800; line-height: .96; }
   h1 span { display: block; }
+  .eyebrow { font-size: 12px; font-weight: 500; letter-spacing: .12em; margin-bottom: 18px; }
   p { max-width: 64ch; font-size: 18px; line-height: 1.6; }
   .resume-link { display: inline-flex; align-items: center; gap: 16px; min-height: 44px; margin-top: 16px; font-size: 15px; text-decoration: none; }
   .resume-link span { text-decoration: underline; text-underline-offset: .3em; }
@@ -36,6 +37,8 @@ const Intro = styled.section`
 
 const MosaicSection = styled.section`
   padding-block: 48px 72px;
+  background: var(--color-sand);
+  h2 { font-size: clamp(32px, 3.4vw, 48px); margin-bottom: 32px; }
   @media (max-width: 900px) { padding-block: 36px 56px; }
 `;
 
@@ -46,11 +49,11 @@ export default function CreativePortfolioPage() {
       <meta key="description" name="description" content="Creative portfolio of Anastasia Guletsky Kelly." />
     </Head>
     <Intro className="portfolio-hero" aria-labelledby="portfolio-title"><PortfolioContainer>
-      <h1 id="portfolio-title"><span>creative</span>{" "}<span>portfolio</span></h1>
-      <div><p>{portfolioIntro}</p><Link className="resume-link" href="/resume"><span>Explore my experience and resume</span><PortfolioArrow /></Link></div>
+      <div><p className="eyebrow">ANASTASIA GULETSKY KELLY</p><h1 id="portfolio-title"><span>creative</span>{" "}<span>portfolio</span></h1></div>
+      <div><p>{portfolioIntro}</p></div>
     </PortfolioContainer></Intro>
-    <MosaicSection aria-label="Selected projects"><PortfolioMosaic /></MosaicSection>
-    <ClientSheets />
-    <FoundFablePanel />
+    <MosaicSection aria-labelledby="work-title"><PortfolioContainer><h2 id="work-title">check out the work</h2></PortfolioContainer><PortfolioMosaic /></MosaicSection>
+    <ClientWall />
+    <PortfolioNextSteps />
   </PortfolioSurface>;
 }

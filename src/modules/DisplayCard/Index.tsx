@@ -12,7 +12,7 @@ const Card = styled(Link)`
   transition: transform 240ms var(--portfolio-ease), box-shadow 240ms var(--portfolio-ease);
   .project-visual { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 4px; background: var(--color-ink); }
   .project-image { object-fit: cover; transition: transform 450ms var(--portfolio-ease); }
-  .project-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: 24px; background: var(--color-soft); color: var(--color-ink); }
+  .project-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: 24px; background: var(--portfolio-studio); color: var(--color-ink); }
   .project-placeholder strong { font: 600 clamp(28px, 2.6vw, 36px)/1.1 var(--font-display); letter-spacing: -.03em; text-align: center; text-wrap: balance; }
   .project-placeholder small { margin-top: 12px; font-size: 13px; }
   .project-rest { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding: 20px; color: var(--color-paper); background: linear-gradient(0deg, #1a1a1af2, #1a1a1a80 38%, transparent 72%); transition: opacity 220ms var(--portfolio-ease); }
@@ -27,7 +27,7 @@ const Card = styled(Link)`
   &[data-contained=true] .project-rest { background: none; color: var(--color-ink); }
   &[data-image-pending=true] .project-rest { background: none; color: var(--color-ink); justify-content: flex-end; }
   &[data-image-pending=true] .project-rest strong { display: none; }
-  &[data-image-pending=true] .project-overlay { background: var(--color-soft); color: var(--color-ink); }
+  &[data-image-pending=true] .project-overlay { background: var(--portfolio-studio); color: var(--color-ink); }
   &[data-image-pending=true] .project-action .arrow { color: inherit; }
   &:hover, &:focus-visible { box-shadow: 0 12px 28px #1a1a1a26; transform: translateY(-2px); }
   &:hover .project-overlay, &:focus-visible .project-overlay { clip-path: inset(0); }
@@ -65,6 +65,14 @@ const Card = styled(Link)`
     .project-rest { display: none; }
     .project-overlay { clip-path: none; background: linear-gradient(0deg, #1a1a1af2 0%, #1a1a1ad9 35%, #1a1a1a40 75%, transparent); }
   }
+  &[data-project="found-fable"] {
+    .project-placeholder, .project-rest { display: none; }
+    .project-overlay { clip-path: none; justify-content: center; align-items: center; text-align: center; padding: 24px 24px 56px; }
+    .project-overlay h2 { font-size: clamp(28px, 2.6vw, 36px); line-height: 1.1; text-wrap: balance; }
+    .project-overlay p { max-width: 24ch; }
+    .project-action { position: absolute; right: 20px; bottom: 20px; margin: 0; }
+    &:hover .project-action .arrow, &:focus-visible .project-action .arrow { transform: translate(3px, -3px); }
+  }
 `;
 
 /** Approximate rendered width from the tile's column spans (12 columns on desktop, 6 on tablet, max container 1420px). */
@@ -77,12 +85,12 @@ function imageSizes({ layout }: PortfolioProject) {
 export default function DisplayCard({ project, priority = false }: { project: PortfolioProject; priority?: boolean }) {
   const titleId = `project-title-${project.id}`;
   const descriptionId = `project-description-${project.id}`;
-  const imageNoteId = `project-image-note-${project.id}`;
-  return <Card className="project" data-project={project.id} data-compact={project.compact ? "true" : undefined} data-contained={project.objectFit === "contain" ? "true" : undefined} data-image-pending={!project.imageUrl ? "true" : undefined} href={project.href} target={project.external ? "_blank" : undefined} rel={project.external ? "noopener noreferrer" : undefined} aria-labelledby={titleId} aria-describedby={project.imageUrl ? descriptionId : `${descriptionId} ${imageNoteId}`}>
+
+  return <Card className="project" data-project={project.id} data-compact={project.compact ? "true" : undefined} data-contained={project.objectFit === "contain" ? "true" : undefined} data-image-pending={!project.imageUrl ? "true" : undefined} href={project.href} target={project.external ? "_blank" : undefined} rel={project.external ? "noopener noreferrer" : undefined} aria-labelledby={titleId} aria-describedby={descriptionId}>
     <div className="project-visual" style={project.background ? { background: project.background } : undefined}>
-      {project.imageUrl ? <Image className="project-image" src={project.imageUrl} alt={project.alt} fill priority={priority} style={{ objectFit: project.objectFit ?? "cover", objectPosition: project.objectPosition ?? "center", padding: project.imagePadding, boxSizing: "border-box" }} sizes={imageSizes(project)} /> : <div className="project-placeholder" aria-hidden="true"><strong>{project.client}</strong><small>Image coming soon</small></div>}
+      {project.imageUrl ? <Image className="project-image" src={project.imageUrl} alt={project.alt} fill priority={priority} style={{ objectFit: project.objectFit ?? "cover", objectPosition: project.objectPosition ?? "center", padding: project.imagePadding, boxSizing: "border-box" }} sizes={imageSizes(project)} /> : <div className="project-placeholder" aria-hidden="true"><strong>{project.client}</strong></div>}
       <div className="project-rest" aria-hidden="true"><strong>{project.client}</strong><PortfolioArrow /></div>
-      <div className="project-overlay"><h2 id={titleId}>{project.client}</h2><p id={descriptionId}>{project.description}</p>{!project.imageUrl && <small className="project-image-note" id={imageNoteId}>Image coming soon</small>}<span className="project-action">{project.actionLabel ?? "View project"}<PortfolioArrow /></span></div>
+      <div className="project-overlay"><h2 id={titleId}>{project.client}</h2><p id={descriptionId}>{project.description}</p><span className="project-action"><PortfolioArrow /></span></div>
     </div>
   </Card>;
 }

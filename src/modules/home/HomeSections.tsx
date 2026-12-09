@@ -23,7 +23,7 @@ const Sections = styled.div`
   .spread-link .arrow { width: 32px; height: 32px; }
   .spread-link:hover .arrow-orb { background: var(--color-ink); color: var(--color-paper); }
   .spread-link:hover .arrow { transform: translate(3px, -3px); }
-  .campaign-pair { grid-area: visual; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+  .campaign-pair { grid-area: visual; display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; }
   .campaign-pair a { display: block; overflow: hidden; box-shadow: 0 10px 28px #1a1a1a12; transition: transform 240ms var(--home-ease); }
   .campaign-pair img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; background: var(--color-paper); transition: transform 400ms var(--home-ease); }
   .campaign-pair a:hover { transform: translateY(-2px); }
@@ -157,9 +157,9 @@ export function HomeSections() {
             <SectionLink href={homeCopy.portfolio.href} label={homeCopy.portfolio.label} />
           </div>
           <div className="campaign-pair">
-            {campaigns.map((image, index) => (
+            {campaigns.slice(0, 1).map((image, index) => (
               <Link key={image.src} href={image.href} aria-label={campaignLabels[index]}>
-                <Image data-project={index === 0 ? "harley" : undefined} src={image.src} alt={campaignAlts[index]} width={image.width} height={image.height} sizes="(max-width: 900px) min(calc((100vw - 64px) / 2), 312px), (max-width: 1548px) 22vw, 326px" />
+                <Image data-project={index === 0 ? "harley" : undefined} src={image.src} alt={campaignAlts[index]} width={image.width} height={image.height} sizes="(max-width: 900px) min(calc(100vw - 64px), 640px), (max-width: 1548px) 44vw, 670px" />
               </Link>
             ))}
           </div>
@@ -170,13 +170,10 @@ export function HomeSections() {
         <HomeContainer className="spread-grid books-grid">
           <div className="book-stage"><figure className="book-visual">
             <Image src={bookContent.archivalImage} alt={bookContent.archivalImageAlt} width={820} height={580} sizes="(max-width: 900px) min(calc(100vw - 96px), 564px), (max-width: 1548px) 39vw, 606px" />
-            <span className="book-date"><span>{bookContent.dateBadge[0]}</span><strong>{bookContent.dateBadge[1]}</strong></span>
           </figure></div>
           <div className="spread-copy books-copy">
             <h2 className="spread-title" id="books-title"><SplitTitle title={homeCopy.books.title} /></h2>
             <p>{homeCopy.books.description}</p>
-            <h3 className="book-title">{bookContent.title}</h3>
-            <p className="publisher">Published by <a href={bookContent.publisherUrl} target="_blank" rel="noopener noreferrer">{bookContent.publisher}</a></p>
             <SectionLink href={homeCopy.books.href} label={homeCopy.books.label} />
           </div>
         </HomeContainer>
