@@ -7,7 +7,7 @@ import ImageLightbox from "@/components/projectComponents/ImageLightbox/Index";
 import LaptopVideo from "@/components/projectComponents/LaptopVideo/Index";
 import { media } from "@/styles/breakpoints";
 
-const ASSETS = "/assets/web-projects";
+const ASSETS = "/assets/projects/web-projects";
 
 const ProjectList = styled.section`
 	display: flex;

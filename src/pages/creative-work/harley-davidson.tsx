@@ -47,37 +47,37 @@ const media: {
 }[] = [
 	{
 		type: "video",
-		src: "/assets/Harley/MY24_Tier2_FLHX_Meta_InFeed_Video_1x1_15s_RequestQuote_USEN.mp4",
-		poster: "/assets/Harley/2024HDMY/1x1_Frame2_CA.webp"
+		src: "/assets/projects/harley-davidson/flhx-request-quote.mp4",
+		poster: "/assets/projects/harley-davidson/launch-frame-2.webp"
 	},
 	{
 		type: "video",
-		src: "/assets/Harley/MY24_Tier2_RA1250SE_Meta_InFeed_Video_1x1_15s_TestRide_USEN.mp4",
-		poster: "/assets/Harley/2024HDMY/Screenshot 2024-05-30 at 2.22.57 PM.webp"
+		src: "/assets/projects/harley-davidson/ra1250se-test-ride.mp4",
+		poster: "/assets/projects/harley-davidson/ra1250se-still.webp"
 	},
 	{
 		type: "video",
-		src: "/assets/Harley/MY24_Tier2_RH975S_Meta_InFeed_Video_1x1_15s_TestRide_USEN.mp4",
-		poster: "/assets/Harley/2024HDMY/Screenshot 2024-05-30 at 2.22.20 PM.webp"
+		src: "/assets/projects/harley-davidson/rh975s-test-ride.mp4",
+		poster: "/assets/projects/harley-davidson/rh975s-still.webp"
 	},
 	{
 		type: "image",
-		src: "assets/Harley/2024HDMY/Screenshot 2024-05-30 at 2.22.20 PM.webp",
+		src: "/assets/projects/harley-davidson/rh975s-still.webp",
 		alt: "Rider"
 	},
 	{
 		type: "image",
-		src: "assets/Harley/2024HDMY/Screenshot 2024-05-30 at 2.22.57 PM.webp",
+		src: "/assets/projects/harley-davidson/ra1250se-still.webp",
 		alt: "Rider"
 	},
 	{
 		type: "image",
-		src: "assets/Harley/2024HDMY/MY24_T2New_RA1250SE_Programmatic_Static_1200x1200_TestRide_USEN.webp",
+		src: "/assets/projects/harley-davidson/ra1250se-static.webp",
 		alt: "Rider"
 	}
 	// {
 	// 	type: "image",
-	// 	src: "assets/Harley/2024HDMY/Screenshot 2024-05-30 at 2.25.52 PM.webp",
+	// 	src: "/assets/projects/harley-davidson/bike-detail.webp",
 	// 	alt: "Rider"
 	// }
 ];
@@ -91,17 +91,17 @@ const HarleyDavidson: React.FC = () => {
 				content={sectionContent}
 				images={[
 					{
-						src: "/assets/Harley/2024HDMY/1x1_Frame3_CA.webp",
+						src: "/assets/projects/harley-davidson/launch-frame-3.webp",
 						alt: "Harley-Davidson 2024 Street Glide launch",
 						background: "#000"
 					},
 					{
-						src: "/assets/Harley/2024HDMY/1x1_Frame2_CA.webp",
+						src: "/assets/projects/harley-davidson/launch-frame-2.webp",
 						alt: "Harley 2024 Launch",
 						background: "#000"
 					},
 					{
-						src: "/assets/Harley/2024HDMY/Screenshot 2024-05-30 at 2.25.52 PM.webp",
+						src: "/assets/projects/harley-davidson/bike-detail.webp",
 						alt: "Bike detail",
 						background: "#000"
 					}
@@ -112,11 +112,11 @@ const HarleyDavidson: React.FC = () => {
 				title="Brand Email/CRM"
 				content={sectionContent2}
 				images={[
-					{ src: "assets/Harley/email/HD Flex email.webp" },
-					{ src: "assets/Harley/email/HD helmet month email.webp" },
-					{ src: "assets/Harley/email/HD road glide limited.webp" },
-					{ src: "assets/Harley/email/HD visa 2.webp" },
-					{ src: "assets/Harley/email/HD visa.webp" }
+					{ src: "/assets/projects/harley-davidson/email-flex.webp" },
+					{ src: "/assets/projects/harley-davidson/email-helmet-month.webp" },
+					{ src: "/assets/projects/harley-davidson/email-road-glide-limited.webp" },
+					{ src: "/assets/projects/harley-davidson/email-visa-2.webp" },
+					{ src: "/assets/projects/harley-davidson/email-visa.webp" }
 				]}
 			/>
 		</ProjectPage>

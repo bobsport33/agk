@@ -26,58 +26,58 @@ const media: {
 }[] = [
 	{
 		type: "image",
-		src: "/assets/converse/Screen Shot 2019-07-18 at 1.23.13 PM.webp",
+		src: "/assets/projects/converse/social-01.webp",
 		alt: "Converse social campaign"
 	},
 	{
 		type: "image",
-		src: "/assets/converse/Screen Shot 2019-08-20 at 11.24.57 AM.webp",
+		src: "/assets/projects/converse/social-02.webp",
 		alt: "Converse social campaign"
 	},
 	{
 		type: "image",
-		src: "/assets/converse/Screen Shot 2019-07-30 at 4.19.20 PM.webp",
+		src: "/assets/projects/converse/social-03.webp",
 		alt: "Converse social campaign"
 	},
 	{
 		type: "image",
-		src: "/assets/converse/Screen Shot 2019-08-20 at 11.27.53 AM.webp"
+		src: "/assets/projects/converse/social-04.webp"
 	},
 	{
 		type: "image",
-		src: "/assets/converse/Screen Shot 2019-07-18 at 1.25.14 PM.webp"
+		src: "/assets/projects/converse/social-05.webp"
 	},
 	{
 		type: "image",
-		src: "/assets/converse/Screen Shot 2019-07-18 at 1.25.27 PM.webp"
+		src: "/assets/projects/converse/social-06.webp"
 	},
 	{
 		type: "image",
-		src: "/assets/converse/Screen Shot 2019-08-20 at 11.29.56 AM.webp"
+		src: "/assets/projects/converse/social-07.webp"
 	},
 	{
 		type: "image",
-		src: "/assets/converse/Screen Shot 2019-08-20 at 11.26.26 AM.webp"
+		src: "/assets/projects/converse/social-08.webp"
 	},
 	{
 		type: "image",
-		src: "/assets/converse/Screen Shot 2019-08-20 at 11.26.08 AM.webp"
+		src: "/assets/projects/converse/social-09.webp"
 	},
 	{
 		type: "image",
-		src: "/assets/converse/Screen Shot 2019-08-20 at 11.29.30 AM.webp"
+		src: "/assets/projects/converse/social-10.webp"
 	},
 	{
 		type: "image",
-		src: "/assets/converse/Screen Shot 2019-08-20 at 11.30.53 AM.webp"
+		src: "/assets/projects/converse/social-11.webp"
 	},
 	{
 		type: "image",
-		src: "/assets/converse/Screen Shot 2019-08-20 at 11.31.06 AM.webp"
+		src: "/assets/projects/converse/social-12.webp"
 	},
 	{
 		type: "image",
-		src: "/assets/converse/Screen Shot 2019-08-20 at 11.24.34 AM.webp"
+		src: "/assets/projects/converse/social-13.webp"
 	}
 ];
 

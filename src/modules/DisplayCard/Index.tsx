@@ -65,14 +65,6 @@ const Card = styled(Link)`
     .project-rest { display: none; }
     .project-overlay { clip-path: none; background: linear-gradient(0deg, #1a1a1af2 0%, #1a1a1ad9 35%, #1a1a1a40 75%, transparent); }
   }
-  &[data-project="found-fable"] {
-    .project-placeholder, .project-rest { display: none; }
-    .project-overlay { clip-path: none; justify-content: center; align-items: center; text-align: center; padding: 24px 24px 56px; }
-    .project-overlay h2 { font-size: clamp(28px, 2.6vw, 36px); line-height: 1.1; text-wrap: balance; }
-    .project-overlay p { max-width: 24ch; }
-    .project-action { position: absolute; right: 20px; bottom: 20px; margin: 0; }
-    &:hover .project-action .arrow, &:focus-visible .project-action .arrow { transform: translate(3px, -3px); }
-  }
 `;
 
 /** Approximate rendered width from the tile's column spans (12 columns on desktop, 6 on tablet, max container 1420px). */

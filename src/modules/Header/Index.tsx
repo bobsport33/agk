@@ -78,7 +78,7 @@ export default function Header({ editorial = false }: { editorial?: boolean }) {
   const links = editorial ? editorialDestinations : destinations;
   return <HeaderFrame ref={frame} data-editorial={editorial ? "true" : undefined}>
     <div className="container header-inner">
-      <NextLink className="brand" href="/" aria-label="AGK home"><Image src="/assets/playbook/logo.png" alt="AGK" width={92} height={49} priority /></NextLink>
+      <NextLink className="brand" href="/" aria-label="AGK home"><Image src="/assets/site/logo.png" alt="AGK" width={92} height={49} priority /></NextLink>
       <button ref={toggle} className="menu-button" type="button" aria-expanded={open} aria-controls="primary-navigation" onClick={() => setOpen(value => !value)}>{open ? "Close" : "Menu"}</button>
       <nav id="primary-navigation" aria-label="Primary navigation" data-open={open}>
         {links.map(({ href, label, arrow }) => <NextLink key={href} href={href} aria-current={router.pathname === href || (href === "/creative-work" && router.pathname.startsWith("/creative-work/")) ? "page" : undefined} onClick={() => setOpen(false)}>{label}{arrow && <svg className="arrow" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M6 26 26 6M6 6h20v20" stroke="currentColor" strokeWidth="2.4"/></svg>}</NextLink>)}

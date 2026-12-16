@@ -38,7 +38,7 @@ const FooterFrame = styled.footer`
 export default function SiteFooter({ editorial = false, children }: { editorial?: boolean; children?: ReactNode }) {
   if (editorial) return <FooterFrame data-editorial="true"><div className="container footer-inner">
     <div className="footer-top">
-      <NextLink className="footer-brand" href="/" aria-label="AGK home"><Image src="/assets/playbook/logo.png" alt="AGK" width={136} height={64} /></NextLink>
+      <NextLink className="footer-brand" href="/" aria-label="AGK home"><Image src="/assets/site/logo.png" alt="AGK" width={136} height={64} /></NextLink>
       <nav className="footer-nav" aria-label="Footer navigation">
         <NextLink href="/contact">Contact</NextLink><NextLink href="/creative-work">Creative portfolio</NextLink><NextLink href="/books">Books</NextLink>
         <a href="https://foundfablecreative.com/" target="_blank" rel="noopener noreferrer">Found Fable</a>

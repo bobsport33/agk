@@ -55,27 +55,27 @@ const campaign: {
 	alt: string;
 }[] = [
 	{
-		src: "/assets/TVCR cover photo logo.webp",
+		src: "/assets/projects/thunder-valley/logo-cover.webp",
 		alt: "Thunder Valley Casino Resort"
 	},
 	{
-		src: "/assets/thunder-valley/brand-ooh.avif",
+		src: "/assets/projects/thunder-valley/brand-ooh.avif",
 		alt: "Thunder Valley Brand OOH, 2015"
 	},
 	{
-		src: "/assets/thunder-valley/rewards-ooh.avif",
+		src: "/assets/projects/thunder-valley/rewards-ooh.avif",
 		alt: "Thunder Rewards OOH, 2014"
 	},
 	{
-		src: "/assets/thunder-valley/brand-panorama.webp",
+		src: "/assets/projects/thunder-valley/brand-panorama.webp",
 		alt: "Thunder Valley Brand OOH, 2016"
 	},
 	{
-		src: "/assets/thunder-valley/dining-ooh.webp",
+		src: "/assets/projects/thunder-valley/dining-ooh.webp",
 		alt: "Thunder Cafe Dining OOH, 2016"
 	},
 	{
-		src: "/assets/thunder-valley/dining-ooh-wide.webp",
+		src: "/assets/projects/thunder-valley/dining-ooh-wide.webp",
 		alt: "Thunder Cafe Dining OOH, 2016"
 	}
 ];
@@ -151,7 +151,7 @@ const ThunderValley = () => {
 				content={sectionContent}
 			/>
 			<Radio>
-				<audio controls preload="metadata" src="/assets/thunder-valley/live-out-loud-radio.mp3" />
+				<audio controls preload="metadata" src="/assets/projects/thunder-valley/live-out-loud-radio.mp3" />
 			</Radio>
 			<MediaGrid media={films} columns={2} />
 			<CampaignGallery>

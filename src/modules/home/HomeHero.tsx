@@ -124,10 +124,10 @@ export function HomeHero() {
         </div>
         <div className="collage" role="group" aria-label="Portrait and AGK logo collage">
           <div className="plate" aria-hidden="true" />
-          <Image className="portrait" src="/assets/playbook/portrait.png" alt="Anastasia Guletsky Kelly" width={718} height={983} sizes="(max-width: 600px) 58vw, (max-width: 900px) 333px, 35vw" priority />
+          <Image className="portrait" src="/assets/site/portrait.png" alt="Anastasia Guletsky Kelly" width={718} height={983} sizes="(max-width: 600px) 58vw, (max-width: 900px) 333px, 35vw" priority />
           <Image
             className="city is-logo"
-            src="/assets/playbook/logo.png"
+            src="/assets/site/logo.png"
             alt="AGK logo"
             width={1000}
             height={1000}

@@ -148,7 +148,7 @@ export default function TimeMagazine() {
 					<article key={story.href} className={story.image ? undefined : "text-only"}>
 						<a href={story.href} target="_blank" rel="noopener noreferrer">
 							{story.image && <div className="photograph">
-								<Image src={`/assets/time/${story.image}.webp`} unoptimized width={story.width} height={story.height} alt={story.alt ?? ""} priority={index === 0} />
+								<Image src={`/assets/projects/time/${story.image}.webp`} unoptimized width={story.width} height={story.height} alt={story.alt ?? ""} priority={index === 0} />
 							</div>}
 							<div className="caption">
 								<div>

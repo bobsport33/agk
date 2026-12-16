@@ -22,10 +22,7 @@ const Sections = styled.div`
   .spread-link:hover .arrow-orb { background: var(--color-ink); color: var(--color-paper); }
   .spread-link:hover .arrow { transform: translate(3px, -3px); }
   .campaign-pair { grid-area: visual; display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; }
-  .campaign-pair a { display: block; overflow: hidden; box-shadow: 0 10px 28px #1a1a1a12; transition: transform 240ms var(--home-ease); }
-  .campaign-pair img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: var(--color-paper); transition: transform 400ms var(--home-ease); }
-  .campaign-pair a:hover { transform: translateY(-2px); }
-  .campaign-pair a:hover img { transform: scale(1.025); }
+  .campaign-pair img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: var(--color-paper); box-shadow: 0 10px 28px #1a1a1a12; }
   .books { background: var(--color-teal); }
   .books-copy > p { max-width: 45ch; }
   .book-title { font-size: clamp(28px, 2.6vw, 40px); font-weight: 600; line-height: 1.1; max-width: 24ch; margin-top: 28px; }
@@ -156,9 +153,7 @@ export function HomeSections() {
             <SectionLink href={homeCopy.portfolio.href} label={homeCopy.portfolio.label} />
           </div>
           <div className="campaign-pair">
-            <Link href={homeCopy.portfolio.href} aria-label="View creative work portfolio">
-              <Image src="/assets/creative-work-collage.webp" alt="Collage of campaign work, including Converse, the City of Chicago, Harley-Davidson, and TIME100 Sports with Target" width={1200} height={1500} sizes="(max-width: 900px) min(calc(100vw - 64px), 640px), (max-width: 1548px) 44vw, 670px" />
-            </Link>
+            <Image src="/assets/home/creative-work-collage.webp" alt="Collage of campaign work, including Converse, the City of Chicago, Harley-Davidson, and TIME100 Sports with Target" width={1200} height={1500} sizes="(max-width: 900px) min(calc(100vw - 64px), 640px), (max-width: 1548px) 44vw, 670px" />
           </div>
         </HomeContainer>
       </section>

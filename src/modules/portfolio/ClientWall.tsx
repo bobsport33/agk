@@ -21,7 +21,7 @@ export function ClientWall() {
 			<h2 id="clients-title">some of my many voices</h2>
 			<ul>{clientNames.map(client => {
 				const logo = client.file ? clientLogos.find(item => item.file === client.file) : undefined;
-				return <li key={client.name}>{logo ? <Image src={`/assets/image (${logo.file}).webp`} alt={client.name} width={logo.width} height={logo.height} sizes="(max-width: 640px) 120px, 170px" /> : client.name === "CONVERSE" ? <Image src="/assets/converseLogo.webp" alt={client.name} width={160} height={100} sizes="160px" /> : <span>{client.name}</span>}</li>;
+				return <li key={client.name}>{logo ? <Image src={`/assets/clients/${logo.file}.webp`} alt={client.name} width={logo.width} height={logo.height} sizes="(max-width: 640px) 120px, 170px" /> : client.name === "CONVERSE" ? <Image src="/assets/clients/converse.webp" alt={client.name} width={160} height={100} sizes="160px" /> : <span>{client.name}</span>}</li>;
 			})}</ul>
 		</PortfolioContainer>
 	</Section>;

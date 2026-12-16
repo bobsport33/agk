@@ -27,51 +27,51 @@ const media: {
 }[] = [
 	{
 		type: "image",
-		src: "/assets/chicago/-OneHomeTeam_BeSafeCHI_COVID-19_July15_Page_23.webp"
+		src: "/assets/projects/city-of-chicago/be-safe-chi-page-23.webp"
 	},
 	{
 		type: "image",
-		src: "assets/chicago/-OneHomeTeam_BeSafeCHI_COVID-19_July15_Page_25.webp"
+		src: "/assets/projects/city-of-chicago/be-safe-chi-page-25.webp"
 	},
 	{
 		type: "image",
-		src: "assets/chicago/-OneHomeTeam_BeSafeCHI_COVID-19_July15_Page_08.webp"
+		src: "/assets/projects/city-of-chicago/be-safe-chi-page-08.webp"
 	},
 	{
 		type: "image",
-		src: "assets/chicago/-OneHomeTeam_BeSafeCHI_COVID-19_July15_Page_05.webp"
+		src: "/assets/projects/city-of-chicago/be-safe-chi-page-05.webp"
 	},
 	{
 		type: "image",
-		src: "assets/chicago/-OneHomeTeam_BeSafeCHI_COVID-19_July15_Page_27.webp"
+		src: "/assets/projects/city-of-chicago/be-safe-chi-page-27.webp"
 	},
 	{
 		type: "image",
-		src: "assets/chicago/-OneHomeTeam_BeSafeCHI_COVID-19_July15_Page_33.webp"
+		src: "/assets/projects/city-of-chicago/be-safe-chi-page-33.webp"
 	},
 	{
 		type: "image",
-		src: "assets/chicago/-OneHomeTeam_BeSafeCHI_COVID-19_July15_Page_30.webp"
+		src: "/assets/projects/city-of-chicago/be-safe-chi-page-30.webp"
 	},
 	{
 		type: "image",
-		src: "assets/chicago/-OneHomeTeam_BeSafeCHI_COVID-19_July15_Page_32.webp"
+		src: "/assets/projects/city-of-chicago/be-safe-chi-page-32.webp"
 	},
 	{
 		type: "image",
-		src: "assets/chicago/lori waaoht.webp"
+		src: "/assets/projects/city-of-chicago/lori-waaoht.webp"
 	},
 	{
 		type: "image",
-		src: "assets/chicago/-OneHomeTeam_BeSafeCHI_COVID-19_July15_Page_04.webp"
+		src: "/assets/projects/city-of-chicago/be-safe-chi-page-04.webp"
 	},
 	{
 		type: "image",
-		src: "assets/chicago/-OneHomeTeam_BeSafeCHI_COVID-19_July15_Page_34.webp"
+		src: "/assets/projects/city-of-chicago/be-safe-chi-page-34.webp"
 	},
 	{
 		type: "image",
-		src: "assets/chicago/-OneHomeTeam_BeSafeCHI_COVID-19_July15_Page_20.webp"
+		src: "/assets/projects/city-of-chicago/be-safe-chi-page-20.webp"
 	}
 ];
 

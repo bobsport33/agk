@@ -22,14 +22,14 @@ export interface PortfolioProject {
 }
 
 const entries = [
- { id: "time-magazine", client: "TIME Magazine x Target", href: "/creative-work/time", imageUrl: "/assets/time-target.jpg", description: "Branded content" },
- { id: "harley-davidson", client: "Harley-Davidson", href: "/creative-work/harley-davidson", imageUrl: "/assets/HD-logo-folio 2.webp", description: "FCB Chicago" },
- { id: "recent-web-projects", client: "Web Projects", href: "/creative-work/recent-web-projects", imageUrl: "/assets/Capture.webp", description: "Michaels Crafts, Nicklaus Children’s Hospital, and more" },
- { id: "cox-communications", client: "Cox Internet & Mobile", href: "/creative-work/cox-communications", imageUrl: "/assets/cox-logo-folio-1.webp", description: "FCB Chicago" },
- { id: "city-of-chicago", client: "City of Chicago", href: "/creative-work/city-of-chicago", imageUrl: "/assets/chi-logo-folio-1.webp", description: "FCB Chicago" },
- { id: "converse", client: "Converse", href: "/creative-work/converse", imageUrl: "/assets/converseLogo.webp", description: "Rise Interactive", objectFit: "contain" as const, imagePadding: "36px 28px", background: "#ffffff" },
- { id: "thunder-valley", client: "Thunder Valley Casino Resort", href: "/creative-work/thunder-valley", imageUrl: "/assets/TVCR cover photo logo.webp", description: "RPM Advertising", objectPosition: "50% 100%" },
- { id: "found-fable", client: "Found Fable Creative Co.", href: "https://foundfablecreative.com/", description: "Check out more at my freelance studio", external: true, background: "var(--portfolio-studio)" },
+ { id: "time-magazine", client: "TIME Magazine x Target", href: "/creative-work/time", imageUrl: "/assets/portfolio/time.webp", description: "Branded content" },
+ { id: "harley-davidson", client: "Harley-Davidson", href: "/creative-work/harley-davidson", imageUrl: "/assets/portfolio/harley-davidson.webp", description: "FCB Chicago" },
+ { id: "recent-web-projects", client: "Web Projects", href: "/creative-work/recent-web-projects", imageUrl: "/assets/portfolio/web-projects.webp", description: "Michaels Crafts, Nicklaus Children’s Hospital, and more" },
+ { id: "cox-communications", client: "Cox Internet & Mobile", href: "/creative-work/cox-communications", imageUrl: "/assets/portfolio/cox.webp", description: "FCB Chicago" },
+ { id: "city-of-chicago", client: "City of Chicago", href: "/creative-work/city-of-chicago", imageUrl: "/assets/portfolio/city-of-chicago.webp", description: "FCB Chicago" },
+ { id: "converse", client: "Converse", href: "/creative-work/converse", imageUrl: "/assets/portfolio/converse.webp", description: "Rise Interactive" },
+ { id: "thunder-valley", client: "Thunder Valley Casino Resort", href: "/creative-work/thunder-valley", imageUrl: "/assets/portfolio/thunder-valley.webp", description: "RPM Advertising" },
+ { id: "found-fable", client: "Found Fable Creative Co.", href: "https://foundfablecreative.com/", imageUrl: "/assets/portfolio/found-fable.webp", description: "Check out more at my freelance studio", external: true },
 ];
 // Desktop: large Harley, wide TIME and Web, tall Cox; four lower tiles complete the rectangle.
 // Tablet: Harley and Cox share the first block; the remaining projects form paired rows.

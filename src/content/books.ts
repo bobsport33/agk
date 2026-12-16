@@ -5,7 +5,7 @@ export const bookContent = {
   publisherUrl: "https://bushelandpeckbooks.com/",
   publicationDate: "October 5, 2027",
   dateBadge: ["COMING OCT 5", "2027"],
-  archivalImage: "/assets/playbook/ferris.jpg",
+  archivalImage: "/assets/books/ferris-wheel-1893.jpg",
   archivalImageAlt: "Archival photograph of the 1893 Ferris wheel",
   summary: "The 1893 origin story of the iconic dessert, and the even more iconic Chicago woman behind its creation: Bertha Palmer.",
   inquiryLabel: "Books, schools, libraries & events"

@@ -34,7 +34,7 @@ interface LaptopVideoProps {
 export default function LaptopVideo({ src, poster, label, sizes = "(max-width: 1024px) calc(100vw - 48px), 58vw" }: LaptopVideoProps) {
 	return (
 		<Laptop>
-			<Image className="laptop__frame" src="/assets/web-projects/laptop-frame.webp" alt="" width={1416} height={842} sizes={sizes} />
+			<Image className="laptop__frame" src="/assets/site/laptop-frame.webp" alt="" width={1416} height={842} sizes={sizes} />
 			<video className="laptop__screen" src={src} poster={poster} aria-label={label} autoPlay muted loop playsInline preload="metadata" />
 		</Laptop>
 	);

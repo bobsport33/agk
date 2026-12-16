@@ -46,8 +46,8 @@ const media: {
 }[] = [
 	{
 		type: "video",
-		src: "/assets/cox/cox-video.mp4",
-		poster: "/assets/cox/cox-bilboard.webp"
+		src: "/assets/projects/cox/video-1.mp4",
+		poster: "/assets/projects/cox/billboard.webp"
 	}
 
 	// {
@@ -66,7 +66,7 @@ const media2: {
 }[] = [
 	{
 		type: "image",
-		src: "/assets/cox/cox-lamb.webp",
+		src: "/assets/projects/cox/lamb.webp",
 		alt: "Cox Mobile campaign",
 		shape: "landscape",
 		position: "top-left"
@@ -79,8 +79,8 @@ const media2: {
 	},
 	{
 		type: "video",
-		src: "/assets/cox/cox-video-2.mp4",
-		poster: "/assets/cox/cox-lamb.webp",
+		src: "/assets/projects/cox/video-2.mp4",
+		poster: "/assets/projects/cox/lamb.webp",
 		shape: "landscape"
 	}
 ];
@@ -88,9 +88,9 @@ const media2: {
 const dotComWork = "Upgrading wifi capacity for gamers. Introducing smart home devices. Quick tech support. Rebuilding a new buyflow. I’ve seen just about every brief come through in my 7 years leading copy and creative for the .COM practice, but the goal remains the same each one: make it easy and enjoyable for people to shop and learn across Cox’s .COM world. Here are a few of my favorites from over the years:";
 
 const favoritePages = [
-	{ src: "/assets/web-projects/cox-favorite-1.webp", alt: "Cox.com page, full length" },
-	{ src: "/assets/web-projects/cox-favorite-2.webp", alt: "Cox.com page, full length" },
-	{ src: "/assets/web-projects/cox-favorite-3.webp", alt: "Cox.com page, full length" }
+	{ src: "/assets/projects/cox/dotcom-page-1.webp", alt: "Cox.com page, full length" },
+	{ src: "/assets/projects/cox/dotcom-page-2.webp", alt: "Cox.com page, full length" },
+	{ src: "/assets/projects/cox/dotcom-page-3.webp", alt: "Cox.com page, full length" }
 ];
 
 const DotCom = styled.section`
@@ -173,12 +173,12 @@ const CoxCommunications = () => {
 				content={sectionContent}
 				images={[
 					{
-						src: "/assets/cox/cox-bilboard.webp",
+						src: "/assets/projects/cox/billboard.webp",
 						alt: "Cox billboard",
 						fit: "contain"
 					},
-					{ src: "/assets/cox/Cox_edited.webp", alt: "Cox connected home experience" },
-					{ src: "/assets/cox/IMG_186C83E7901C-1_edited.webp", alt: "Cox connected home interface" }
+					{ src: "/assets/projects/cox/connected-home.webp", alt: "Cox connected home experience" },
+					{ src: "/assets/projects/cox/connected-home-interface.webp", alt: "Cox connected home interface" }
 				]}
 			/>
 			<MediaGrid media={media} />
@@ -194,7 +194,7 @@ const CoxCommunications = () => {
 						<div className="dot-com__label">the work.</div>
 						<p className="dot-com__body">{dotComWork}</p>
 					</div>
-					<LaptopVideo src="/assets/web-projects/cox.mp4" poster="/assets/web-projects/cox-poster.webp" label="Cox.com page walkthrough" sizes="(max-width: 1024px) calc(100vw - 48px), 50vw" />
+					<LaptopVideo src="/assets/projects/cox/dotcom-walkthrough.mp4" poster="/assets/projects/cox/dotcom-walkthrough-poster.webp" label="Cox.com page walkthrough" sizes="(max-width: 1024px) calc(100vw - 48px), 50vw" />
 				</div>
 				<div className="dot-com__pages">
 					{favoritePages.map((page) => (
