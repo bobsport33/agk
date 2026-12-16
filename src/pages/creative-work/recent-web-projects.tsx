@@ -195,7 +195,13 @@ const ProjectList = styled.section`
 	}
 `;
 
-type GalleryImage = { src: string; width: number; height: number; alt: string; maxWidth?: number };
+type GalleryImage = {
+	src: string;
+	width: number;
+	height: number;
+	alt: string;
+	maxWidth?: number;
+};
 
 type Project = {
 	name: string;
@@ -205,7 +211,11 @@ type Project = {
 	featured?: string;
 	video?: { src: string; poster: string; label: string };
 	image?: GalleryImage;
-	gallery?: { intro?: string; layout: "wide" | "pages"; images: GalleryImage[] };
+	gallery?: {
+		intro?: string;
+		layout: "wide" | "pages";
+		images: GalleryImage[];
+	};
 };
 
 const projects: Project[] = [
@@ -214,37 +224,76 @@ const projects: Project[] = [
 		body: "The families who look into Miami-based Nicklaus Children’s Hospital are usually up against some tough health circumstances, so our goal was to make their web experience as warm and comforting as possible. We redeveloped their UX story, lightened the copy and wrapped it all up in playful interaction design. (Rise Interactive)",
 		credit: "Designer: Jon Larsen",
 		award: "Award: 2020 Internet Advertising Competition Winner",
-		video: { src: `${ASSETS}/nicklaus.mp4`, poster: `${ASSETS}/nicklaus-poster.webp`, label: "Nicklaus Children's Hospital website walkthrough" }
+		video: {
+			src: `${ASSETS}/nicklaus.mp4`,
+			poster: `${ASSETS}/nicklaus-poster.webp`,
+			label: "Nicklaus Children's Hospital website walkthrough"
+		}
 	},
 	{
 		name: "National Dairy Council, Website Redesign & Landing Page Builds",
 		body: "Big ideas for big dairy. Start to finish UX and creative for U.S. Dairy Checkoff homepage and their six campaign landing pages. (Rise Interactive)",
 		credit: "Designer: Deanna Devlin",
-		image: { src: `${ASSETS}/dairy.webp`, width: 1532, height: 808, alt: "Dairy Checkoff homepage on desktop and mobile" },
-		video: { src: `${ASSETS}/dairy.mp4`, poster: `${ASSETS}/dairy-poster.webp`, label: "Undeniably Dairy campaign page walkthrough" }
+		image: {
+			src: `${ASSETS}/dairy.webp`,
+			width: 1532,
+			height: 808,
+			alt: "Dairy Checkoff homepage on desktop and mobile"
+		},
+		video: {
+			src: `${ASSETS}/dairy.mp4`,
+			poster: `${ASSETS}/dairy-poster.webp`,
+			label: "Undeniably Dairy campaign page walkthrough"
+		}
 	},
 	{
 		// Body copy taken from the live anastasiaguletsky.com page; the site copy doc only gives this title.
 		name: "Michaels Weddings, Website and Social",
 		body: "Inspiring everyday creativity, one campaign at a time. Managed day-to-day social and video ads for Michaels Crafts, and launched the Michaels Weddings web experience. (Rise Interactive, 2017-2019)",
 		credit: "Designer: Deanna Devlin",
-		image: { src: `${ASSETS}/michaels-weddings-badge.webp`, width: 400, height: 384, alt: "Michaels Weddings: Say “I do” to DIY", maxWidth: 400 },
+		image: {
+			src: `${ASSETS}/michaels-weddings-badge.webp`,
+			width: 400,
+			height: 384,
+			alt: "Michaels Weddings: Say “I do” to DIY",
+			maxWidth: 400
+		},
 		gallery: {
 			layout: "wide",
 			images: [
-				{ src: `${ASSETS}/michaels-wedding-style-quiz.webp`, width: 1796, height: 998, alt: "Michaels Weddings style quiz on desktop and mobile" },
-				{ src: `${ASSETS}/michaels-social-to-landing.webp`, width: 1868, height: 1050, alt: "Michaels Weddings social ad leading to a mobile landing page" },
-				{ src: `${ASSETS}/michaels-social-ads.webp`, width: 1644, height: 924, alt: "Michaels wedding style quiz social ads" },
-				{ src: `${ASSETS}/michaels-pinterest.webp`, width: 1866, height: 1050, alt: "Michaels wedding style Pinterest pins" }
+				{
+					src: `${ASSETS}/michaels-wedding-style-quiz.webp`,
+					width: 1796,
+					height: 998,
+					alt: "Michaels Weddings style quiz on desktop and mobile"
+				},
+				{
+					src: `${ASSETS}/michaels-social-to-landing.webp`,
+					width: 1868,
+					height: 1050,
+					alt: "Michaels Weddings social ad leading to a mobile landing page"
+				},
+				{
+					src: `${ASSETS}/michaels-social-ads.webp`,
+					width: 1644,
+					height: 924,
+					alt: "Michaels wedding style quiz social ads"
+				},
+				{
+					src: `${ASSETS}/michaels-pinterest.webp`,
+					width: 1866,
+					height: 1050,
+					alt: "Michaels wedding style Pinterest pins"
+				}
 			]
 		}
-	},
-	{
-		name: "Found Fable Creative Co.",
-		body: "My freelance studio brings the same strategic approach to businesses outside the agency world. It starts by getting to know the people behind the brand so the site sounds like them, then building the experience around what their audience actually needs.",
-		credit: "Designer: Bob Kelly",
-		featured: "Featured: Comhar Counseling (2026), MGV Law Firm (2026)"
 	}
+	// {
+	// 	name: "Found Fable Creative Co.",
+	// 	body: "My freelance studio brings the same strategic approach to businesses outside the agency world. It starts by getting to know the people behind the brand so the site sounds like them, then building the experience around what their audience actually needs.",
+	// 	credit: "Designer: Bob Kelly",
+	// 	featured: "Featured: Comhar Counseling (2026), MGV Law Firm (2026)"
+	// }
 ];
 
 /** "Client, Project type" from the copy doc: client is the heading, the project type sits under it as a label. */
@@ -271,38 +320,114 @@ const RecentWebProjects = () => {
 				{projects.map((project, index) => {
 					const hasMedia = Boolean(project.video || project.image);
 					return (
-						<article className={`web-project${hasMedia ? "" : " web-project--text-only"}`} key={project.name}>
-							{hasMedia && <div className="web-project__media">
-								{project.image && <div style={project.image.maxWidth ? { maxWidth: project.image.maxWidth, marginInline: "auto" } : undefined}>
-									<ImageLightbox src={project.image.src} alt={project.image.alt}>
-										<Image className="web-project__image" src={project.image.src} alt={project.image.alt} width={project.image.width} height={project.image.height} priority={index === 0} sizes="(max-width: 1024px) calc(100vw - 48px), 58vw" />
-									</ImageLightbox>
-								</div>}
-								{project.video && <LaptopVideo {...project.video} />}
-							</div>}
-							<div className="web-project__copy">
-								<SplitTitle name={project.name} />
-								<p className="web-project__body">{project.body}</p>
-								<div className="web-project__meta">
-									{project.featured && <p className="web-project__credit">{project.featured}</p>}
-									<p className="web-project__credit">{project.credit}</p>
-									{project.award && <p className="web-project__credit">{project.award}</p>}
-								</div>
-							</div>
-							{project.gallery && <div className="web-project__gallery">
-								{project.gallery.intro && <p className="web-project__gallery-intro">{project.gallery.intro}</p>}
-								<div className={`web-project__gallery-grid web-project__gallery-grid--${project.gallery.layout}`}>
-									{project.gallery.images.map((image) => (
-										<div className="web-project__tile" key={image.src}>
-											<ImageLightbox src={image.src} alt={image.alt}>
-												{project.gallery!.layout === "pages"
-													? <Image src={image.src} alt={image.alt} fill sizes="(max-width: 640px) calc(100vw - 36px), 33vw" />
-													: <Image className="web-project__image" src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="(max-width: 640px) calc(100vw - 36px), 50vw" />}
+						<article
+							className={`web-project${hasMedia ? "" : " web-project--text-only"}`}
+							key={project.name}
+						>
+							{hasMedia && (
+								<div className="web-project__media">
+									{project.image && (
+										<div
+											style={
+												project.image.maxWidth
+													? {
+															maxWidth:
+																project.image
+																	.maxWidth,
+															marginInline: "auto"
+														}
+													: undefined
+											}
+										>
+											<ImageLightbox
+												src={project.image.src}
+												alt={project.image.alt}
+											>
+												<Image
+													className="web-project__image"
+													src={project.image.src}
+													alt={project.image.alt}
+													width={project.image.width}
+													height={
+														project.image.height
+													}
+													priority={index === 0}
+													sizes="(max-width: 1024px) calc(100vw - 48px), 58vw"
+												/>
 											</ImageLightbox>
 										</div>
-									))}
+									)}
+									{project.video && (
+										<LaptopVideo {...project.video} />
+									)}
 								</div>
-							</div>}
+							)}
+							<div className="web-project__copy">
+								<SplitTitle name={project.name} />
+								<p className="web-project__body">
+									{project.body}
+								</p>
+								<div className="web-project__meta">
+									{project.featured && (
+										<p className="web-project__credit">
+											{project.featured}
+										</p>
+									)}
+									<p className="web-project__credit">
+										{project.credit}
+									</p>
+									{project.award && (
+										<p className="web-project__credit">
+											{project.award}
+										</p>
+									)}
+								</div>
+							</div>
+							{project.gallery && (
+								<div className="web-project__gallery">
+									{project.gallery.intro && (
+										<p className="web-project__gallery-intro">
+											{project.gallery.intro}
+										</p>
+									)}
+									<div
+										className={`web-project__gallery-grid web-project__gallery-grid--${project.gallery.layout}`}
+									>
+										{project.gallery.images.map((image) => (
+											<div
+												className="web-project__tile"
+												key={image.src}
+											>
+												<ImageLightbox
+													src={image.src}
+													alt={image.alt}
+												>
+													{project.gallery!.layout ===
+													"pages" ? (
+														<Image
+															src={image.src}
+															alt={image.alt}
+															fill
+															sizes="(max-width: 640px) calc(100vw - 36px), 33vw"
+														/>
+													) : (
+														<Image
+															className="web-project__image"
+															src={image.src}
+															alt={image.alt}
+															width={image.width}
+															height={
+																image.height
+															}
+															sizes="(max-width: 640px) calc(100vw - 36px), 50vw"
+														/>
+													)}
+												</ImageLightbox>
+											</div>
+										))}
+									</div>
+								</div>
+							)}
 						</article>
 					);
 				})}
