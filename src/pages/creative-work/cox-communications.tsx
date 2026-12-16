@@ -85,7 +85,7 @@ const media2: {
 	}
 ];
 
-const dotComWork = "Upgrading wifi capacity for gamers. Introducing smart home devices. Quick tech support. Rebuilding a new buyflow. I’ve seen just about every brief come through in my 7 years leading copy and creative for the .COM practice, but the goal remains the same each one: make it easy and enjoyable for people to shop and learn across Cox’s .COM world. Here are a few of my favorites from over the years:";
+const dotComWork = "Upgrading wifi capacity for gamers. Launching smart home devices. Quick tech support. Rebuilding a new buyflow for small business owners. I’ve seen just about every brief come through during my time leading Cox’s .COM practice, and the goal remained the same every time: make it easy and delightful for people to shop online. Here are a few of my favorites from over the years:";
 
 const favoritePages = [
 	{ src: "/assets/projects/cox/dotcom-page-1.webp", alt: "Cox.com page, full length" },
@@ -188,7 +188,7 @@ const CoxCommunications = () => {
 			/>
 			<MediaGrid media={media2} columns={3} />
 			<DotCom aria-labelledby="cox-dot-com-title">
-				<h2 className="dot-com__title" id="cox-dot-com-title">CoxCommunications.com</h2>
+				<h2 className="dot-com__title" id="cox-dot-com-title">Cox Communications: .COM</h2>
 				<div className="dot-com__intro">
 					<div>
 						<div className="dot-com__label">the work.</div>

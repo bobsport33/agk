@@ -5,6 +5,7 @@ import ProjectPage from "@/components/projectComponents/ProjectPage/Index";
 import PageTitle from "@/components/projectComponents/PageTitle/Index";
 import ImageLightbox from "@/components/projectComponents/ImageLightbox/Index";
 import LaptopVideo from "@/components/projectComponents/LaptopVideo/Index";
+import LaptopScroll from "@/components/projectComponents/LaptopScroll/Index";
 import { media } from "@/styles/breakpoints";
 
 const ASSETS = "/assets/projects/web-projects";
@@ -145,6 +146,11 @@ const ProjectList = styled.section`
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 
+		&__gallery-grid--row {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			align-items: start;
+		}
+
 		&__tile {
 			position: relative;
 			overflow: hidden;
@@ -172,6 +178,10 @@ const ProjectList = styled.section`
 		.web-project:nth-of-type(even) .web-project__media {
 			order: 0;
 		}
+
+		.web-project__gallery-grid--row {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
 	}
 
 	${media.mobile} {
@@ -188,7 +198,8 @@ const ProjectList = styled.section`
 			}
 
 			&__gallery-grid--wide,
-			&__gallery-grid--pages {
+			&__gallery-grid--pages,
+			&__gallery-grid--row {
 				grid-template-columns: 1fr;
 			}
 		}
@@ -210,10 +221,12 @@ type Project = {
 	award?: string;
 	featured?: string;
 	video?: { src: string; poster: string; label: string };
+	/** Full-page screenshot that scrolls inside the laptop mockup. */
+	scroll?: { src: string; width: number; height: number; label: string };
 	image?: GalleryImage;
 	gallery?: {
 		intro?: string;
-		layout: "wide" | "pages";
+		layout: "wide" | "pages" | "row";
 		images: GalleryImage[];
 	};
 };
@@ -221,7 +234,7 @@ type Project = {
 const projects: Project[] = [
 	{
 		name: "Nicklaus Children's Hospital, Website Redesign",
-		body: "The families who look into Miami-based Nicklaus Children’s Hospital are usually up against some tough health circumstances, so our goal was to make their web experience as warm and comforting as possible. We redeveloped their UX story, lightened the copy and wrapped it all up in playful interaction design. (Rise Interactive)",
+		body: "The families who look into Miami-based Nicklaus Children’s Hospital are usually up against some tough health circumstances, so our goal was to make their web experience as warm and comforting as possible. We redeveloped their UX story, lightened the copy and wrapped it all up with a playful interaction design. (Rise Interactive)",
 		credit: "Designer: Jon Larsen",
 		award: "Award: 2020 Internet Advertising Competition Winner",
 		video: {
@@ -231,35 +244,17 @@ const projects: Project[] = [
 		}
 	},
 	{
-		name: "National Dairy Council, Website Redesign & Landing Page Builds",
-		body: "Big ideas for big dairy. Start to finish UX and creative for U.S. Dairy Checkoff homepage and their six campaign landing pages. (Rise Interactive)",
+		name: "Michaels Weddings, Website & Social",
+		body: "Michaels asked us to launch Michaels Weddings, their new DIY sub-brand. I'm an avid crafter and was getting married that year, so it was an easy \"I Do.\" We built the brand, the UX/UI flow, shoppable social ads and a wedding style quiz that over 50,000 people completed in the first 2 months. ROAS on the ads that led to the quiz went up 44%.",
 		credit: "Designer: Deanna Devlin",
-		image: {
-			src: `${ASSETS}/dairy.webp`,
-			width: 1532,
-			height: 808,
-			alt: "Dairy Checkoff homepage on desktop and mobile"
-		},
-		video: {
-			src: `${ASSETS}/dairy.mp4`,
-			poster: `${ASSETS}/dairy-poster.webp`,
-			label: "Undeniably Dairy campaign page walkthrough"
-		}
-	},
-	{
-		// Body copy taken from the live anastasiaguletsky.com page; the site copy doc only gives this title.
-		name: "Michaels Weddings, Website and Social",
-		body: "Inspiring everyday creativity, one campaign at a time. Managed day-to-day social and video ads for Michaels Crafts, and launched the Michaels Weddings web experience. (Rise Interactive, 2017-2019)",
-		credit: "Designer: Deanna Devlin",
-		image: {
-			src: `${ASSETS}/michaels-weddings-badge.webp`,
-			width: 400,
-			height: 384,
-			alt: "Michaels Weddings: Say “I do” to DIY",
-			maxWidth: 400
+		scroll: {
+			src: `${ASSETS}/michaels-weddings-site.webp`,
+			width: 1400,
+			height: 5568,
+			label: "Michaels Weddings homepage, scrolling from top to bottom"
 		},
 		gallery: {
-			layout: "wide",
+			layout: "row",
 			images: [
 				{
 					src: `${ASSETS}/michaels-wedding-style-quiz.webp`,
@@ -287,6 +282,27 @@ const projects: Project[] = [
 				}
 			]
 		}
+	},
+	{
+		name: "Infographic Samples: TransUnion, BrightStar Care",
+		body: "My forte is making tough stuff easy to understand. I think we can all agree credit scores and senior care are up there. It may not be glamorous, but I’m proud of it because I like to think it made life just a little bit easier for someone out there.",
+		credit: "Designer: Deanna Devlin"
+	},
+	{
+		name: "National Dairy Council, Website Redesign & Landing Page Builds",
+		body: "Big ideas for big dairy. Start to finish UX and creative for U.S. Dairy Checkoff homepage and their six campaign landing pages. (Rise Interactive)",
+		credit: "Designer: Deanna Devlin",
+		image: {
+			src: `${ASSETS}/dairy.webp`,
+			width: 1532,
+			height: 808,
+			alt: "Dairy Checkoff homepage on desktop and mobile"
+		},
+		video: {
+			src: `${ASSETS}/dairy.mp4`,
+			poster: `${ASSETS}/dairy-poster.webp`,
+			label: "Undeniably Dairy campaign page walkthrough"
+		}
 	}
 	// {
 	// 	name: "Found Fable Creative Co.",
@@ -299,7 +315,7 @@ const projects: Project[] = [
 /** "Client, Project type" from the copy doc: client is the heading, the project type sits under it as a label. */
 function SplitTitle({ name }: { name: string }) {
 	const split = name.indexOf(", ");
-	if (split === -1) return <h2 className="web-project__title">{name}</h2>;
+	if (split === -1 || name.includes(": ")) return <h2 className="web-project__title">{name}</h2>;
 	return (
 		<h2 className="web-project__title">
 			{name.slice(0, split)}
@@ -318,7 +334,7 @@ const RecentWebProjects = () => {
 			/>
 			<ProjectList>
 				{projects.map((project, index) => {
-					const hasMedia = Boolean(project.video || project.image);
+					const hasMedia = Boolean(project.video || project.image || project.scroll);
 					return (
 						<article
 							className={`web-project${hasMedia ? "" : " web-project--text-only"}`}
@@ -356,6 +372,9 @@ const RecentWebProjects = () => {
 												/>
 											</ImageLightbox>
 										</div>
+									)}
+									{project.scroll && (
+										<LaptopScroll {...project.scroll} />
 									)}
 									{project.video && (
 										<LaptopVideo {...project.video} />
@@ -419,7 +438,7 @@ const RecentWebProjects = () => {
 															height={
 																image.height
 															}
-															sizes="(max-width: 640px) calc(100vw - 36px), 50vw"
+															sizes={project.gallery!.layout === "row" ? "(max-width: 640px) calc(100vw - 36px), (max-width: 1024px) 50vw, 25vw" : "(max-width: 640px) calc(100vw - 36px), 50vw"}
 														/>
 													)}
 												</ImageLightbox>

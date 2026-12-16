@@ -69,6 +69,7 @@ const Articles = styled.div`
 		line-height: 1.15;
 	}
 	p { margin: 16px 0 0; max-width: 38ch; font-size: 16px; line-height: 1.5; }
+	.link-title { text-decoration: underline; text-underline-offset: 0.2em; }
 	.arrow {
 		flex: 0 0 40px;
 		display: grid;
@@ -99,12 +100,13 @@ const Articles = styled.div`
 	}
 `;
 
-type Story = { title: string; description?: string; href: string; image?: string; width?: number; height?: number; alt?: string };
+type Story = { title: string; copy: string; linkTitle: string; href: string; image?: string; width?: number; height?: number; alt?: string };
 
 const stories: Story[] = [
 	{
 		title: "TIME100 Sports x Target",
-		description: "Target Becomes the Inaugural Design Partner of TIME100 Sports",
+		copy: "It’s TIME100 Sports’s first time honoring the greatest in the game, and Target’s first time as their official design partner.",
+		linkTitle: "Target Becomes the Inaugural Design Partner of TIME100 Sports",
 		href: "https://time.com/branded-content/target/target-the-inaugural-design-partner-of-time100-sports/",
 		image: "sports",
 		width: 2048,
@@ -113,6 +115,8 @@ const stories: Story[] = [
 	},
 	{
 		title: "TIME100 Creators x Target",
+		copy: "What happens when a retailer and a creator are on the same team? Target and Kahlana Barfield Brown show how it's done.",
+		linkTitle: "How Target Backs Growing Brands, from TIME100 Creators to Kahlana Barfield Brown",
 		href: "https://time.com/branded-content/target/how-target-backs-growing-brands/?utm_source=linkedin&utm_medium=paidsocial&utm_campaign=target",
 		image: "creators",
 		width: 1365,
@@ -121,10 +125,14 @@ const stories: Story[] = [
 	},
 	{
 		title: "TIME x L’Oréal Groupe: The Refill Movement",
+		copy: "Same favorite formulas, smarter routine. L'Oréal makes the case for the refill.",
+		linkTitle: "Product Refills Become the Next Smart Move in Beauty",
 		href: "https://time.com/branded-content/loreal/product-refills-become-the-next-smart-move-in-beauty/"
 	},
 	{
 		title: "TIME100 Next x Target",
+		copy: "Great design shouldn't be a luxury. Target took that message to the TIME100 NEXT Gala.",
+		linkTitle: "At TIME100 Next, Target Shares How It’s Supporting the Future of Great Design for All",
 		href: "https://time.com/branded-content/target/time100-next-supporting-the-future-of-great-design-for-all/",
 		image: "next",
 		width: 2048,
@@ -153,7 +161,8 @@ export default function TimeMagazine() {
 							<div className="caption">
 								<div>
 									<h2>{story.title}</h2>
-									{story.description && <p>{story.description}</p>}
+									<p>{story.copy}</p>
+										<p className="link-title">{story.linkTitle}</p>
 								</div>
 								<span className="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M5 19 19 5M5 5h14v14" /></svg></span>
 							</div>
