@@ -41,11 +41,11 @@ export function BookFeature() {
           <figure className="archive-photo fair-photo">
             <div className="archive-image">
               <Image
-                src="/assets/books/worlds-fair.webp"
-                alt="The Court of Honor at the 1893 World's Columbian Exposition, photographed by E. R. Walker"
+                src="/assets/books/palmer-house-brownies-goldbelly.webp"
+                alt="A stack of Palmer House brownies held up in the hotel lobby, with a badge honoring their place on Goldbelly's Icon 250 List"
                 fill
                 sizes="(max-width: 600px) 57vw, (max-width: 900px) 397px, 32vw"
-                style={{ objectFit: "cover", objectPosition: "50% 66%" }}
+                style={{ objectFit: "cover", objectPosition: "50% 50%" }}
               />
             </div>
           </figure>

@@ -86,6 +86,7 @@ const Articles = styled.div`
 	@media (prefers-reduced-motion: reduce) {
 		img, .arrow { transition: none; }
 	}
+	article.text-only a { grid-template-columns: 1fr; }
 	@media (min-width: 641px) {
 		article:nth-of-type(even) .photograph { grid-column: 2; grid-row: 1; }
 		article:nth-of-type(even) .caption { grid-column: 1; grid-row: 1; }
@@ -98,7 +99,9 @@ const Articles = styled.div`
 	}
 `;
 
-const stories = [
+type Story = { title: string; description?: string; href: string; image?: string; width?: number; height?: number; alt?: string };
+
+const stories: Story[] = [
 	{
 		title: "TIME100 Sports x Target",
 		description: "Target Becomes the Inaugural Design Partner of TIME100 Sports",
@@ -115,6 +118,10 @@ const stories = [
 		width: 1365,
 		height: 2048,
 		alt: "Two guests on the red carpet at TIME100 Creators"
+	},
+	{
+		title: "TIME x L’Oréal Groupe: The Refill Movement",
+		href: "https://time.com/branded-content/loreal/product-refills-become-the-next-smart-move-in-beauty/"
 	},
 	{
 		title: "TIME100 Next x Target",
@@ -138,11 +145,11 @@ export default function TimeMagazine() {
 			</Introduction>
 			<Articles>
 				{stories.map((story, index) => (
-					<article key={story.image}>
+					<article key={story.href} className={story.image ? undefined : "text-only"}>
 						<a href={story.href} target="_blank" rel="noopener noreferrer">
-							<div className="photograph">
-								<Image src={`/assets/time/${story.image}.webp`} unoptimized width={story.width} height={story.height} alt={story.alt} priority={index === 0} />
-							</div>
+							{story.image && <div className="photograph">
+								<Image src={`/assets/time/${story.image}.webp`} unoptimized width={story.width} height={story.height} alt={story.alt ?? ""} priority={index === 0} />
+							</div>}
 							<div className="caption">
 								<div>
 									<h2>{story.title}</h2>

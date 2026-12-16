@@ -14,10 +14,10 @@ export default function Books() {
           <p className="eyebrow">{booksPageCopy.eyebrow}</p><h1 id="books-title">{booksPageCopy.headline}</h1>
           <p>{booksPageCopy.intro}</p>
         </div>
-        <div className="hero-collage" role="group" aria-label="Book and Chicago photographs">
+        <div className="hero-collage" role="group" aria-label="Children's books and SCBWI membership">
           <div className="plate" aria-hidden="true" />
-          <Image className="hero-portrait" src="/assets/books/open-book.jpg" alt="An open book with its pages fanned out" width={1400} height={933} sizes="(max-width: 600px) 166px, (max-width: 900px) 23vw, 247px" priority />
-          <Image className="hero-city" src="/assets/GettyImages-474505518_edited.webp" alt="Chicago architecture along the river" width={1284} height={846} sizes="(max-width: 600px) 157px, (max-width: 900px) 22vw, 225px" priority />
+          <Image className="hero-portrait" src="/assets/books/child-choosing-book.webp" alt="A child's hand reaching for a picture book on a colorful bookshelf" width={1024} height={1024} sizes="(max-width: 600px) 166px, (max-width: 900px) 23vw, 247px" priority />
+          <Image className="hero-city hero-logo" src="/assets/books/scbwi-member.webp" alt="Society of Children's Book Writers and Illustrators member" width={707} height={370} sizes="(max-width: 600px) 157px, (max-width: 900px) 22vw, 225px" priority />
           <BooksSpark />
         </div>
       </BooksContainer>

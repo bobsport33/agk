@@ -1,9 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import styled from "@emotion/styled";
-import { bookContent } from "@/content/books";
 import { homeCopy } from "@/content/home";
-import { homePreviews } from "@/content/site";
 import { HomeArrow, HomeAsterisk, HomeContainer } from "./shared";
 
 const Sections = styled.div`
@@ -11,7 +9,7 @@ const Sections = styled.div`
   .spread-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--home-split-gap); align-items: center; }
   .spread-copy { min-width: 0; grid-area: copy; }
   .portfolio-grid { grid-template-areas: 'visual copy'; }
-  .books-grid { grid-template-areas: 'copy visual'; }
+  .books-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: 'copy visual'; }
   .spread-title { font-size: clamp(64px, 5.9vw, 96px); font-weight: 800; line-height: .94; margin-bottom: 28px; }
   .spread-title span { display: block; }
   .spread-copy > p { font-size: 18px; line-height: 1.65; max-width: 58ch; }
@@ -25,7 +23,7 @@ const Sections = styled.div`
   .spread-link:hover .arrow { transform: translate(3px, -3px); }
   .campaign-pair { grid-area: visual; display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; }
   .campaign-pair a { display: block; overflow: hidden; box-shadow: 0 10px 28px #1a1a1a12; transition: transform 240ms var(--home-ease); }
-  .campaign-pair img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; background: var(--color-paper); transition: transform 400ms var(--home-ease); }
+  .campaign-pair img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: var(--color-paper); transition: transform 400ms var(--home-ease); }
   .campaign-pair a:hover { transform: translateY(-2px); }
   .campaign-pair a:hover img { transform: scale(1.025); }
   .books { background: var(--color-teal); }
@@ -34,9 +32,14 @@ const Sections = styled.div`
   .books-copy .publisher { font-size: 16px; margin-top: 16px; line-height: 1.5; }
   .books-copy .spread-link .arrow-orb { background: var(--color-paper); }
   .books-copy .spread-link:hover .arrow-orb { background: var(--color-ink); }
-  .book-stage { grid-area: visual; min-width: 0; width: 100%; padding: 14px; }
-  .book-visual { position: relative; width: 100%; padding: 18px; background: var(--color-paper); transform: rotate(-3deg); box-shadow: 0 16px 35px #1a1a1a26; }
-  .book-visual img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+  .book-stage { grid-area: visual; min-width: 0; width: 100%; }
+  .book-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; list-style: none; max-width: 1040px; margin: 0 auto; padding: 28px 0; }
+  .book-card { position: relative; margin-inline: -4%; transform: translateY(var(--y, 0)) rotate(var(--r, 0deg)); }
+  .book-card:nth-child(1) { --r: -7deg; --y: 8px; z-index: 4; }
+  .book-card:nth-child(2) { --r: 3deg; --y: -20px; z-index: 2; }
+  .book-card:nth-child(3) { --r: -2deg; --y: 20px; z-index: 1; }
+  .book-card:nth-child(4) { --r: 6deg; --y: -6px; z-index: 3; }
+  .book-card img { display: block; width: 100%; height: auto; aspect-ratio: 230 / 386; object-fit: cover; border: 6px solid var(--color-paper); border-radius: 4px; box-shadow: 0 2px 4px #1a1a1a26, 0 14px 30px #1a1a1a33; }
   .book-date { position: absolute; right: -18px; bottom: -12px; display: grid; place-content: center; width: 124px; height: 124px; border-radius: 50%; background: var(--color-coral); text-align: center; font-size: 14px; line-height: 1.2; transform: rotate(3deg); }
   .book-date strong { font: 800 36px/1.1 var(--font-display); letter-spacing: -.03em; }
   .about { padding-block: var(--home-section) clamp(40px, 4vw, 56px); }
@@ -66,7 +69,6 @@ const Sections = styled.div`
   @media (max-width: 1100px) {
     .spread-title { font-size: 64px; }
     .book-title { font-size: 30px; }
-    .book-visual { padding: 14px; }
     .book-date { width: 100px; height: 100px; }
     .book-date strong { font-size: 30px; }
     .facts { gap: 24px; }
@@ -79,7 +81,7 @@ const Sections = styled.div`
     .spread-copy > p { max-width: 68ch; }
     .spread-link { max-width: 100%; margin-top: 24px; }
     .campaign-pair { width: 100%; max-width: 640px; justify-self: center; gap: 16px; }
-    .book-stage { width: 100%; max-width: 620px; justify-self: center; }
+    .book-stage { width: 100%; max-width: 620px; justify-self: center; padding-inline: 4%; }
     .book-title { font-size: 34px; max-width: 26ch; }
     .facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 36px 28px; margin-block: 40px; }
     .fact { flex: 0 0 calc(33.3333% - 28px); }
@@ -92,9 +94,9 @@ const Sections = styled.div`
     .spread-link .arrow-orb { width: 56px; height: 56px; }
     .spread-link .arrow { width: 28px; height: 28px; }
     .campaign-pair { gap: 12px; }
-    .book-stage { padding: 10px; }
-    .book-visual { padding: 12px; }
     .book-title { font-size: clamp(26px, 7.5vw, 32px); margin-top: 24px; }
+    .book-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 0; padding: 16px 6% 32px; }
+    .book-card { margin-inline: 3%; }
     .book-date { width: 94px; height: 94px; right: -12px; bottom: -10px; }
     .book-date strong { font-size: 28px; }
     .about h2 { font-size: clamp(28px, 8.5vw, 38px); }
@@ -120,24 +122,18 @@ const Sections = styled.div`
 `;
 
 const factIcons = [
-  <path key="pencil" d="m16 3 5 5M3 21l3-8L16 3a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L11 18l-8 3Zm3-8 5 5M3 21l4-4" />,
-  <g key="business"><rect x="3" y="7" width="18" height="14" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12a23 23 0 0 0 18 0M10 13h4" /></g>,
-  <path key="spark" d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z" />,
   <path key="dog" d="M4 9 2 6l1-3 5 2M16 5l5-2 1 3-2 3M4 9v6a6 6 0 0 0 6 6h4a6 6 0 0 0 6-6V9a8 8 0 0 0-16 0ZM9 11h.01M15 11h.01M10 16h4l-2 2-2-2Z" />,
+  <g key="music"><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></g>,
+  <g key="medal"><path d="M8 3h8l-2 6h-4L8 3Z" /><circle cx="12" cy="15" r="6" /><path d="m12 12 1 2h2l-1.5 1.5.5 2-2-1-2 1 .5-2L9 14h2l1-2Z" /></g>,
+  <g key="peace"><circle cx="12" cy="12" r="9" /><path d="M12 3v18M12 12l-6.4 6.4M12 12l6.4 6.4" /></g>,
   <g key="film"><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4M7 12h10" /></g>,
 ];
 
-const campaignLabels = [
-  "View Harley-Davidson campaign",
-  "View another Harley-Davidson campaign execution",
-  "View Converse campaign",
-  "View another Converse campaign execution",
-];
-const campaignAlts = [
-  "Harley-Davidson 2024 digital campaign advertisement",
-  "Harley-Davidson Pan America campaign advertisement",
-  "Converse social campaign with original copy",
-  "Converse Chuck 70 social campaign with original copy",
+const bookPanels = [
+  { src: "/assets/books/panel-title.webp", alt: "Title card: Bertha & The Very First Brownie, a new picture book" },
+  { src: "/assets/books/panel-bertha.webp", alt: "Painted portrait of Bertha Palmer in a white gown, labeled 1893" },
+  { src: "/assets/books/panel-chicago.webp", alt: "Close-up of walnut-topped brownies, labeled Chicago" },
+  { src: "/assets/books/panel-date.webp", alt: "Coming October 2027 from Bushel & Peck Books" },
 ];
 
 function SplitTitle({ title }: { title: string }) {
@@ -150,8 +146,6 @@ function SectionLink({ href, label }: { href: string; label: string }) {
 }
 
 export function HomeSections() {
-  const campaigns = homePreviews.flatMap((project) => project.images.map((image) => ({ ...image, href: project.href })));
-
   return (
     <Sections>
       <section className="portfolio spread" id="portfolio" aria-labelledby="portfolio-title">
@@ -162,20 +156,24 @@ export function HomeSections() {
             <SectionLink href={homeCopy.portfolio.href} label={homeCopy.portfolio.label} />
           </div>
           <div className="campaign-pair">
-            {campaigns.slice(0, 1).map((image, index) => (
-              <Link key={image.src} href={image.href} aria-label={campaignLabels[index]}>
-                <Image data-project={index === 0 ? "harley" : undefined} src={image.src} alt={campaignAlts[index]} width={image.width} height={image.height} sizes="(max-width: 900px) min(calc(100vw - 64px), 640px), (max-width: 1548px) 44vw, 670px" />
-              </Link>
-            ))}
+            <Link href={homeCopy.portfolio.href} aria-label="View creative work portfolio">
+              <Image src="/assets/creative-work-collage.webp" alt="Collage of campaign work, including Converse, the City of Chicago, Harley-Davidson, and TIME100 Sports with Target" width={1200} height={1500} sizes="(max-width: 900px) min(calc(100vw - 64px), 640px), (max-width: 1548px) 44vw, 670px" />
+            </Link>
           </div>
         </HomeContainer>
       </section>
 
       <section className="books spread" id="books" aria-labelledby="books-title">
         <HomeContainer className="spread-grid books-grid">
-          <div className="book-stage"><figure className="book-visual">
-            <Image src={bookContent.archivalImage} alt={bookContent.archivalImageAlt} width={820} height={580} sizes="(max-width: 900px) min(calc(100vw - 96px), 564px), (max-width: 1548px) 39vw, 606px" />
-          </figure></div>
+          <div className="book-stage">
+            <ul className="book-cards" aria-label="Bertha & The Very First Brownie, a new picture book coming October 2027 from Bushel & Peck Books">
+              {bookPanels.map((panel) => (
+                <li key={panel.src} className="book-card">
+                  <Image src={panel.src} alt={panel.alt} width={230} height={386} sizes="(max-width: 600px) 45vw, (max-width: 900px) 160px, 280px" />
+                </li>
+              ))}
+            </ul>
+          </div>
           <div className="spread-copy books-copy">
             <h2 className="spread-title" id="books-title"><SplitTitle title={homeCopy.books.title} /></h2>
             <p>{homeCopy.books.description}</p>
@@ -187,7 +185,7 @@ export function HomeSections() {
       <section className="about" id="about" aria-labelledby="about-title">
         <HomeContainer>
           <div className="about-intro"><h2 id="about-title">{homeCopy.about.title}</h2><p>{homeCopy.about.description}</p></div>
-          <ul className="facts" aria-label="Five fun facts about Anastasia">
+          <ul className="facts" aria-label="Five quick things to know about Anastasia">
             {homeCopy.about.facts.map((fact, index) => <li className="fact" key={fact}><svg className="fact-icon" viewBox="0 0 24 24" aria-hidden="true">{factIcons[index]}</svg><p>{fact}</p></li>)}
           </ul>
           <p className="about-outro">{homeCopy.about.outro}</p>

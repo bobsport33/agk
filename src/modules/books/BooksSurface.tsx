@@ -25,6 +25,7 @@ export const BooksSurface = styled.div`
 .hero-collage .plate{position:absolute;inset:12px 20px 20px 30%;background:var(--teal);transform:rotate(-7deg)}
 .hero-portrait{position:absolute;top:16px;right:8%;width:56%;height:84%;object-fit:cover;object-position:32% 50%;border:9px solid var(--paper);transform:rotate(6deg);box-shadow:0 12px 24px #1a1a1a24}
 .hero-city{position:absolute;left:2%;bottom:8px;width:51%;height:49%;object-fit:cover;border:9px solid var(--paper);transform:rotate(-7deg);box-shadow:0 12px 24px #1a1a1a24}
+.hero-logo{object-fit:contain;background:#fff}
 .hero-collage .asterisk{position:absolute;right:0;bottom:2px;width:56px;height:56px;fill:var(--ink)}
 .book-launch{background:var(--teal);padding-block:80px}
 .launch-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--split-gap);align-items:center}
@@ -37,7 +38,7 @@ export const BooksSurface = styled.div`
 .bertha-photo{left:3%;bottom:2%;width:31%;height:48%;transform:rotate(5deg);z-index:3}
 .bertha-photo img{object-position:50% 32%}
 .fair-photo{right:2%;bottom:5%;width:64%;height:40%;transform:rotate(-2deg);z-index:2}
-.fair-photo img{object-position:50% 66%;filter:grayscale(1)}
+.fair-photo img{object-position:50% 66%}
 .book-date{position:absolute;right:-20px;top:-24px;display:grid;place-content:center;gap:4px;width:108px;height:108px;border-radius:50%;background:var(--coral);text-align:center;line-height:1.1;transform:rotate(3deg);z-index:4}
 .book-date span{font-size:14px;font-weight:500}
 .book-date strong{font:800 32px/1.1 var(--font-display);letter-spacing:-.03em}

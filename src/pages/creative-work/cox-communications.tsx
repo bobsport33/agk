@@ -1,8 +1,13 @@
 import React from "react";
+import Image from "next/image";
+import styled from "@emotion/styled";
 import MediaGrid from "@/components/projectComponents/MediaGrid/Index";
 import NumberedContentSection from "@/components/projectComponents/NumberedContentSection/Index";
 import ProjectPage from "@/components/projectComponents/ProjectPage/Index";
 import PageTitle from "@/components/projectComponents/PageTitle/Index";
+import ImageLightbox from "@/components/projectComponents/ImageLightbox/Index";
+import LaptopVideo from "@/components/projectComponents/LaptopVideo/Index";
+import { media as breakpoints } from "@/styles/breakpoints";
 
 const sectionContent = [
 	{
@@ -80,6 +85,85 @@ const media2: {
 	}
 ];
 
+const dotComWork = "Upgrading wifi capacity for gamers. Introducing smart home devices. Quick tech support. Rebuilding a new buyflow. I’ve seen just about every brief come through in my 7 years leading copy and creative for the .COM practice, but the goal remains the same each one: make it easy and enjoyable for people to shop and learn across Cox’s .COM world. Here are a few of my favorites from over the years:";
+
+const favoritePages = [
+	{ src: "/assets/web-projects/cox-favorite-1.webp", alt: "Cox.com page, full length" },
+	{ src: "/assets/web-projects/cox-favorite-2.webp", alt: "Cox.com page, full length" },
+	{ src: "/assets/web-projects/cox-favorite-3.webp", alt: "Cox.com page, full length" }
+];
+
+const DotCom = styled.section`
+	display: flex;
+	flex-direction: column;
+	gap: 1.35rem;
+
+	.dot-com__title {
+		margin: 0;
+		font-family: var(--font-display);
+		font-size: var(--font-size-project-section);
+		font-weight: var(--weight-heading);
+		line-height: 1.15;
+		color: var(--text-heading, var(--color-ink, #1a1a1a));
+		text-align: center;
+	}
+
+	.dot-com__intro {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+		gap: clamp(1.5rem, 4vw, 3.5rem);
+		align-items: center;
+		padding-top: 1.25rem;
+		border-top: 1px solid var(--border-subtle, #1a1a1a33);
+	}
+
+	.dot-com__label {
+		display: inline-block;
+		margin-bottom: 0.5rem;
+		font-size: var(--font-size-small);
+		font-weight: var(--weight-medium);
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+		color: var(--text-secondary, #243d3c);
+	}
+
+	.dot-com__body {
+		margin: 0;
+		font-size: var(--font-size-body);
+		line-height: 1.65;
+		color: var(--text-body, var(--color-ink, #1a1a1a));
+		max-width: 65ch;
+	}
+
+	.dot-com__pages {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: clamp(1rem, 2vw, 1.5rem);
+	}
+
+	.dot-com__tile {
+		position: relative;
+		aspect-ratio: 4 / 3;
+		overflow: hidden;
+		border-radius: var(--radius-media);
+		border: 1px solid var(--border-subtle);
+		background: #fff;
+
+		img {
+			object-fit: cover;
+			object-position: top center;
+		}
+	}
+
+	${breakpoints.tablet} {
+		.dot-com__intro { grid-template-columns: 1fr; }
+	}
+
+	${breakpoints.mobile} {
+		.dot-com__pages { grid-template-columns: 1fr; }
+	}
+`;
+
 const CoxCommunications = () => {
 	return (
 		<ProjectPage>
@@ -103,6 +187,25 @@ const CoxCommunications = () => {
 				content={sectionContent2}
 			/>
 			<MediaGrid media={media2} columns={3} />
+			<DotCom aria-labelledby="cox-dot-com-title">
+				<h2 className="dot-com__title" id="cox-dot-com-title">CoxCommunications.com</h2>
+				<div className="dot-com__intro">
+					<div>
+						<div className="dot-com__label">the work.</div>
+						<p className="dot-com__body">{dotComWork}</p>
+					</div>
+					<LaptopVideo src="/assets/web-projects/cox.mp4" poster="/assets/web-projects/cox-poster.webp" label="Cox.com page walkthrough" sizes="(max-width: 1024px) calc(100vw - 48px), 50vw" />
+				</div>
+				<div className="dot-com__pages">
+					{favoritePages.map((page) => (
+						<div className="dot-com__tile" key={page.src}>
+							<ImageLightbox src={page.src} alt={page.alt}>
+								<Image src={page.src} alt={page.alt} fill sizes="(max-width: 640px) calc(100vw - 36px), 33vw" />
+							</ImageLightbox>
+						</div>
+					))}
+				</div>
+			</DotCom>
 		</ProjectPage>
 	);
 };

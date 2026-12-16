@@ -4,6 +4,7 @@ import styled from "@emotion/styled";
 import ProjectPage from "@/components/projectComponents/ProjectPage/Index";
 import PageTitle from "@/components/projectComponents/PageTitle/Index";
 import ImageLightbox from "@/components/projectComponents/ImageLightbox/Index";
+import LaptopVideo from "@/components/projectComponents/LaptopVideo/Index";
 import { media } from "@/styles/breakpoints";
 
 const ASSETS = "/assets/web-projects";
@@ -13,13 +14,29 @@ const ProjectList = styled.section`
 	flex-direction: column;
 	border-top: 1px solid var(--border-subtle);
 
+	.visually-hidden {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+	}
+
 	.web-project {
 		display: grid;
 		grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
-		gap: clamp(1.5rem, 4vw, 3.5rem);
-		align-items: center;
-		padding: clamp(1.75rem, 3.5vw, 3.25rem) 0;
+		gap: clamp(1.5rem, 4vw, 4rem);
+		/* Top-align so every title starts on the same line as its media, instead of floating mid-column. */
+		align-items: start;
+		padding: clamp(2.5rem, 5vw, 4.5rem) 0;
 		border-bottom: 1px solid var(--border-subtle);
+
+		/* ProjectFooter draws its own rule; avoid a doubled line before it. */
+		&:last-of-type {
+			border-bottom: 0;
+			padding-bottom: clamp(1rem, 2vw, 1.5rem);
+		}
 
 		&:nth-of-type(even) {
 			grid-template-columns: minmax(300px, 0.85fr) minmax(0, 1.15fr);
@@ -48,23 +65,55 @@ const ProjectList = styled.section`
 			height: auto;
 		}
 
+		&__copy {
+			display: flex;
+			flex-direction: column;
+			min-width: 0;
+		}
+
 		&__title {
-			margin-bottom: 1rem;
+			margin: 0;
 			font-family: var(--font-display);
-			font-size: var(--font-size-h2);
+			font-size: clamp(2rem, 3vw, 2.75rem);
 			font-weight: var(--weight-heading);
-			line-height: 1.15;
+			line-height: 1.08;
+			letter-spacing: -0.02em;
 			color: var(--text-heading);
+			text-wrap: balance;
+		}
+
+		&__type {
+			display: block;
+			margin-top: 0.75rem;
+			font-family: var(--font-body);
+			font-size: var(--font-size-small);
+			font-weight: var(--weight-medium);
+			line-height: 1.4;
+			letter-spacing: 0.1em;
+			text-transform: uppercase;
+			color: var(--text-secondary, var(--text-muted));
 		}
 
 		&__body {
+			max-width: 60ch;
+			margin-top: 1.25rem;
 			font-size: var(--font-size-body);
 			line-height: var(--leading-body);
 			color: var(--text-body);
 		}
 
+		&__meta {
+			display: flex;
+			flex-direction: column;
+			gap: 0.25rem;
+			margin-top: 1.25rem;
+			padding-top: 1rem;
+			border-top: 1px solid var(--border-subtle);
+			max-width: 60ch;
+		}
+
 		&__credit {
-			margin-top: 1rem;
+			margin: 0;
 			font-size: var(--font-size-small);
 			line-height: 1.6;
 			color: var(--text-muted);
@@ -114,28 +163,6 @@ const ProjectList = styled.section`
 		}
 	}
 
-	/* Video plays inside the MacBook mockup's screen, as on the live site. */
-	.laptop {
-		position: relative;
-
-		&__frame {
-			display: block;
-			width: 100%;
-			height: auto;
-		}
-
-		&__screen {
-			position: absolute;
-			left: 12.08%;
-			top: 7.13%;
-			width: 75.78%;
-			height: 79.81%;
-			object-fit: cover;
-			object-position: top center;
-			background: #fff;
-		}
-	}
-
 	${media.tablet} {
 		.web-project,
 		.web-project:nth-of-type(even) {
@@ -153,8 +180,7 @@ const ProjectList = styled.section`
 			padding: 1.5rem 0;
 
 			&__title {
-				margin-bottom: 0.75rem;
-				font-size: var(--font-size-h3);
+				font-size: 1.75rem;
 			}
 
 			&__body {
@@ -184,22 +210,22 @@ type Project = {
 
 const projects: Project[] = [
 	{
-		name: "Nicklaus Children's Hospital",
-		body: "The families who look into Miami-based Nicklaus Children’s Hospital are usually up against some tough health circumstances, so our goal was to make their web experience as warm and comforting as possible. We redeveloped their UX story, lightened the copy and wrapped it all up in playful interaction design. (Rise Interactive, 2019)",
+		name: "Nicklaus Children's Hospital, Website Redesign",
+		body: "The families who look into Miami-based Nicklaus Children’s Hospital are usually up against some tough health circumstances, so our goal was to make their web experience as warm and comforting as possible. We redeveloped their UX story, lightened the copy and wrapped it all up in playful interaction design. (Rise Interactive)",
 		credit: "Designer: Jon Larsen",
 		award: "Award: 2020 Internet Advertising Competition Winner",
 		video: { src: `${ASSETS}/nicklaus.mp4`, poster: `${ASSETS}/nicklaus-poster.webp`, label: "Nicklaus Children's Hospital website walkthrough" }
 	},
 	{
-		name: "National Dairy Council",
-		body: "Big ideas for big dairy. Start to finish UX and creative for U.S. Dairy Checkoff homepage and campaign landing pages (Rise Interactive, 2017-2019)",
+		name: "National Dairy Council, Website Redesign & Landing Page Builds",
+		body: "Big ideas for big dairy. Start to finish UX and creative for U.S. Dairy Checkoff homepage and their six campaign landing pages. (Rise Interactive)",
 		credit: "Designer: Deanna Devlin",
 		image: { src: `${ASSETS}/dairy.webp`, width: 1532, height: 808, alt: "Dairy Checkoff homepage on desktop and mobile" },
 		video: { src: `${ASSETS}/dairy.mp4`, poster: `${ASSETS}/dairy-poster.webp`, label: "Undeniably Dairy campaign page walkthrough" }
 	},
 	{
-		// Copy taken from the live anastasiaguletsky.com page; no Michaels copy existed in the new site copy.
-		name: "Michaels",
+		// Body copy taken from the live anastasiaguletsky.com page; the site copy doc only gives this title.
+		name: "Michaels Weddings, Website and Social",
 		body: "Inspiring everyday creativity, one campaign at a time. Managed day-to-day social and video ads for Michaels Crafts, and launched the Michaels Weddings web experience. (Rise Interactive, 2017-2019)",
 		credit: "Designer: Deanna Devlin",
 		image: { src: `${ASSETS}/michaels-weddings-badge.webp`, width: 400, height: 384, alt: "Michaels Weddings: Say “I do” to DIY", maxWidth: 400 },
@@ -214,21 +240,6 @@ const projects: Project[] = [
 		}
 	},
 	{
-		name: "Cox Communications",
-		body: "It’s not just writing about internet packages—it’s helping people stay connected to what matters (especially during a pandemic). I write copy and create page storylines for all sorts of education, sales and campaign webpages on Cox.com. (FCB Chicago, 2019 - 2025)",
-		credit: "Designers: Ben Ludwig, Peter DeGuzman, Daniel Eggert",
-		video: { src: `${ASSETS}/cox.mp4`, poster: `${ASSETS}/cox-poster.webp`, label: "Cox.com page walkthrough" },
-		gallery: {
-			intro: "some of my favorite pages:",
-			layout: "pages",
-			images: [
-				{ src: `${ASSETS}/cox-favorite-1.webp`, width: 1340, height: 5801, alt: "Cox.com page, full length" },
-				{ src: `${ASSETS}/cox-favorite-2.webp`, width: 1340, height: 4755, alt: "Cox.com page, full length" },
-				{ src: `${ASSETS}/cox-favorite-3.webp`, width: 1340, height: 5732, alt: "Cox.com page, full length" }
-			]
-		}
-	},
-	{
 		name: "Found Fable Creative Co.",
 		body: "My freelance studio brings the same strategic approach to businesses outside the agency world. It starts by getting to know the people behind the brand so the site sounds like them, then building the experience around what their audience actually needs.",
 		credit: "Designer: Bob Kelly",
@@ -236,12 +247,16 @@ const projects: Project[] = [
 	}
 ];
 
-function LaptopVideo({ src, poster, label }: { src: string; poster: string; label: string }) {
+/** "Client, Project type" from the copy doc: client is the heading, the project type sits under it as a label. */
+function SplitTitle({ name }: { name: string }) {
+	const split = name.indexOf(", ");
+	if (split === -1) return <h2 className="web-project__title">{name}</h2>;
 	return (
-		<div className="laptop">
-			<Image className="laptop__frame" src={`${ASSETS}/laptop-frame.webp`} alt="" width={1416} height={842} sizes="(max-width: 1024px) calc(100vw - 48px), 58vw" />
-			<video className="laptop__screen" src={src} poster={poster} aria-label={label} autoPlay muted loop playsInline preload="metadata" />
-		</div>
+		<h2 className="web-project__title">
+			{name.slice(0, split)}
+			<span className="visually-hidden">, </span>
+			<span className="web-project__type">{name.slice(split + 2)}</span>
+		</h2>
 	);
 }
 
@@ -265,12 +280,14 @@ const RecentWebProjects = () => {
 								</div>}
 								{project.video && <LaptopVideo {...project.video} />}
 							</div>}
-							<div>
-								<h2 className="web-project__title">{project.name}</h2>
+							<div className="web-project__copy">
+								<SplitTitle name={project.name} />
 								<p className="web-project__body">{project.body}</p>
-								{project.featured && <p className="web-project__credit">{project.featured}</p>}
-								<p className="web-project__credit">{project.credit}</p>
-								{project.award && <p className="web-project__credit">{project.award}</p>}
+								<div className="web-project__meta">
+									{project.featured && <p className="web-project__credit">{project.featured}</p>}
+									<p className="web-project__credit">{project.credit}</p>
+									{project.award && <p className="web-project__credit">{project.award}</p>}
+								</div>
 							</div>
 							{project.gallery && <div className="web-project__gallery">
 								{project.gallery.intro && <p className="web-project__gallery-intro">{project.gallery.intro}</p>}
