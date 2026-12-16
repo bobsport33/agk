@@ -25,6 +25,10 @@ export const HomeContainer = styled.div`
   margin-inline: auto;
 `;
 
+export function HomeAsterisk({ className }: { className?: string }) {
+  return <svg className={className} viewBox="0 0 100 100" aria-hidden="true"><path d="M42 0h16v31L80 9l11 11-22 22h31v16H69l22 22-11 11-22-22v31H42V69L20 91 9 80l22-22H0V42h31L9 20 20 9l22 22Z" /></svg>;
+}
+
 export function HomeArrow({ className, ...props }: SVGProps<SVGSVGElement>) {
   return <svg {...props} className={className ? `arrow ${className}` : "arrow"} viewBox="0 0 32 32" fill="none" aria-hidden="true">
     <path d="M6 26 26 6M6 6h20v20" stroke="currentColor" strokeWidth="2.4" />

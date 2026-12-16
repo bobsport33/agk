@@ -4,7 +4,7 @@ import styled from "@emotion/styled";
 import { bookContent } from "@/content/books";
 import { homeCopy } from "@/content/home";
 import { homePreviews } from "@/content/site";
-import { HomeArrow, HomeContainer } from "./shared";
+import { HomeArrow, HomeAsterisk, HomeContainer } from "./shared";
 
 const Sections = styled.div`
   .spread { padding-block: var(--home-section); }
@@ -39,7 +39,7 @@ const Sections = styled.div`
   .book-visual img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
   .book-date { position: absolute; right: -18px; bottom: -12px; display: grid; place-content: center; width: 124px; height: 124px; border-radius: 50%; background: var(--color-coral); text-align: center; font-size: 14px; line-height: 1.2; transform: rotate(3deg); }
   .book-date strong { font: 800 36px/1.1 var(--font-display); letter-spacing: -.03em; }
-  .about { padding-block: var(--home-section); }
+  .about { padding-block: var(--home-section) clamp(40px, 4vw, 56px); }
   .about-intro { display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center; }
   .about h2 { font-size: clamp(52px, 5.2vw, 76px); font-weight: 800; line-height: .98; }
   .about-intro p { max-width: 70ch; font-size: 18px; line-height: 1.7; }
@@ -48,9 +48,14 @@ const Sections = styled.div`
   .fact-icon { display: block; box-sizing: content-box; width: 36px; height: 36px; padding: 18px; margin: 0 auto 20px; stroke: var(--color-fable); stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; fill: none; background: var(--color-teal); border-radius: 50%; }
   .fact p { max-width: 22ch; margin-inline: auto; font-size: 16px; line-height: 1.65; text-wrap: balance; }
   .about-outro { max-width: 64ch; margin-inline: auto; font-size: 18px; line-height: 1.65; text-align: center; }
-  .contact { padding-block: 72px; background: var(--color-coral); }
-  .contact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--home-split-gap); align-items: start; }
-  .contact h2 { font-size: clamp(64px, 6vw, 96px); font-weight: 800; line-height: .98; max-width: 8ch; }
+  .contact { position: relative; overflow: hidden; padding-block: 56px 72px; background: var(--color-coral); }
+  .contact-grid { position: relative; z-index: 1; }
+  .contact-star { position: absolute; fill: var(--color-teal); pointer-events: none; }
+  .contact-star-a { top: 40px; left: clamp(24px, 9vw, 160px); width: 88px; height: 88px; transform: rotate(12deg); }
+  .contact-star-b { bottom: 36px; right: clamp(24px, 8vw, 140px); width: 56px; height: 56px; transform: rotate(-8deg); }
+  .contact-grid { display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center; }
+  .contact-body { display: flex; flex-direction: column; align-items: center; }
+  .contact h2 { font-size: clamp(64px, 6vw, 96px); font-weight: 800; line-height: .98; }
   .contact p { max-width: 54ch; font-size: 18px; line-height: 1.65; }
   .button { display: inline-flex; align-items: center; justify-content: space-between; gap: 48px; min-height: 56px; margin-top: 28px; padding: 14px 24px; background: var(--color-ink); color: var(--color-paper); font-weight: 500; text-decoration: none; transition: transform 200ms var(--home-ease), background 200ms var(--home-ease); }
   .button .arrow { width: 24px; height: 24px; }
@@ -78,8 +83,6 @@ const Sections = styled.div`
     .book-title { font-size: 34px; max-width: 26ch; }
     .facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 36px 28px; margin-block: 40px; }
     .fact { flex: 0 0 calc(33.3333% - 28px); }
-    .contact-grid { grid-template-columns: 1fr; gap: 28px; }
-    .contact h2 { max-width: none; }
   }
   @media (max-width: 600px) {
     .spread-title { font-size: clamp(28px, 8.5vw, 38px); line-height: 1.02; margin-bottom: 24px; }
@@ -106,6 +109,8 @@ const Sections = styled.div`
     .contact { padding-block: 56px; }
     .contact h2 { font-size: clamp(38px, 11vw, 56px); }
     .contact p { font-size: 17px; }
+    .contact-star-a { top: 20px; left: 16px; width: 44px; height: 44px; }
+    .contact-star-b { bottom: 16px; right: 16px; width: 32px; height: 32px; }
     .button { width: 100%; }
   }
   @media (max-width: 360px) { .facts { gap: 32px 16px; } }
@@ -190,9 +195,11 @@ export function HomeSections() {
       </section>
 
       <section className="contact" id="contact" aria-labelledby="contact-title">
+        <HomeAsterisk className="contact-star contact-star-a" />
+        <HomeAsterisk className="contact-star contact-star-b" />
         <HomeContainer className="contact-grid">
           <h2 id="contact-title">{homeCopy.contact.title}</h2>
-          <div><p>{homeCopy.contact.description}</p><Link className="button" href={homeCopy.contact.href}><span>{homeCopy.contact.label}</span><HomeArrow className="arrow" /></Link></div>
+          <div className="contact-body"><p>{homeCopy.contact.description}</p><Link className="button" href={homeCopy.contact.href}><span>{homeCopy.contact.label}</span><HomeArrow className="arrow" /></Link></div>
         </HomeContainer>
       </section>
     </Sections>

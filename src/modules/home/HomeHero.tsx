@@ -3,7 +3,7 @@ import styled from "@emotion/styled";
 import Image from "next/image";
 import Link from "next/link";
 import { homeCopy } from "@/content/home";
-import { HomeArrow, HomeContainer } from "./shared";
+import { HomeArrow, HomeAsterisk, HomeContainer } from "./shared";
 
 const Hero = styled.section`
   background: var(--color-coral);
@@ -20,8 +20,9 @@ const Hero = styled.section`
   .hero-copy { grid-column: 1; grid-row: 1; min-width: 0; position: relative; z-index: 2; }
   .eyebrow { font-size: 14px; font-weight: 500; letter-spacing: .08em; margin-bottom: 24px; }
   h1 { font-size: clamp(44px, 4.85vw, 76px); font-weight: 800; line-height: .98; letter-spacing: -.04em; }
-  .role-line { display: block; white-space: nowrap; }
-  .role-line + .role-line { margin-top: 5px; }
+  .role-line { display: inline; white-space: nowrap; }
+  .role-line:first-child { display: block; margin-bottom: 5px; }
+  .role-line:last-child { margin-left: .18em; }
   .role-dot { font: 500 .34em/1 var(--font-body); vertical-align: middle; letter-spacing: 0; }
   .hero-intro { margin-top: 28px; max-width: 40ch; font-size: 24px; font-weight: 500; line-height: 1.4; text-wrap: balance; }
   .collage { grid-column: 2; grid-row: 1; position: relative; isolation: isolate; width: 100%; height: clamp(420px, 35vw, 550px); }
@@ -133,7 +134,7 @@ export function HomeHero() {
             sizes="(max-width: 600px) 54vw, (max-width: 900px) 302px, 26vw"
             priority
           />
-          <svg className="asterisk" viewBox="0 0 100 100" aria-hidden="true"><path d="M42 0h16v31L80 9l11 11-22 22h31v16H69l22 22-11 11-22-22v31H42V69L20 91 9 80l22-22H0V42h31L9 20 20 9l22 22Z" /></svg>
+          <HomeAsterisk className="asterisk" />
         </div>
       </HomeContainer>
     </Hero>
